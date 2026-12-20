@@ -1,0 +1,1924 @@
+{
+  "thoi_diem_tai": "2026-12-20 10:29:14",
+  "thoi_diem_danh_sach": "2026-12-19 20:44:52",
+  "thoi_diem_hop_nhat": "2026-12-20 10:34:17",
+  "nguon_tom_tat": "VNDirect (giá, BCTC, danh sách, cổ tức), KBS (chỉ số), Vietcap (ngành ICB)",
+  "dieu_kien_su_dung": "Dữ liệu lấy từ API công khai của VNDirect, KBS, Vietcap (VCI) – các nguồn mà thư viện vnstock cũng sử dụng – chỉ dùng cho mục đích học tập/cá nhân, không thương mại, không phân phối lại.",
+  "khoang_thoi_gian": [
+    "2016-01-01",
+    "2026-12-18"
+  ],
+  "phien_ban": {
+    "python": "3.14.2",
+    "pandas": "2.3.3",
+    "requests": "2.34.2",
+    "he_dieu_hanh": "Windows",
+    "vnstock": "không dùng (không cài được, xem nhật ký)"
+  },
+  "ty_le_hoan_thanh_phan_tram": 100.0,
+  "so_ma_theo_san": {
+    "HNX": {
+      "tong": 359,
+      "dang_niem_yet": 299,
+      "da_huy": 60,
+      "co_gia": 307,
+      "co_bctc": 357
+    },
+    "HOSE": {
+      "tong": 447,
+      "dang_niem_yet": 412,
+      "da_huy": 35,
+      "co_gia": 419,
+      "co_bctc": 444
+    },
+    "UPCOM": {
+      "tong": 1169,
+      "dang_niem_yet": 805,
+      "da_huy": 364,
+      "co_gia": 981,
+      "co_bctc": 1153
+    }
+  },
+  "files": {
+    "danh_sach_ma.csv": {
+      "so_dong": 1975,
+      "nguon": "VNDirect api-finfo (sàn, trạng thái) + Vietcap (ngành ICB)",
+      "sha256": "4c56d843445344b1f31fee3ea357dce225facb2323bb7d5d9a393993693e809b",
+      "dung_luong_mb": 0.28
+    },
+    "chi_so.csv": {
+      "so_dong": 5474,
+      "so_ma": 2,
+      "nguon_theo_ma": {
+        "HNXINDEX": [
+          "KBS"
+        ],
+        "VNINDEX": [
+          "KBS"
+        ]
+      },
+      "ngay_dau": "2016-01-04",
+      "ngay_cuoi": "2026-12-18",
+      "don_vi": "điểm; chỉ số GIÁ (không gồm cổ tức)",
+      "sha256": "0f6e7d855c2a54b52e21653353440c079bf91a0c805d8a62632b0c08a1c0e35d",
+      "dung_luong_mb": 0.35
+    },
+    "gia_ngay_HOSE_2016_2020.parquet": {
+      "so_dong": 418879,
+      "so_ma": 380,
+      "dung_luong_mb": 5.07,
+      "san": "HOSE",
+      "don_vi": "đồng/cổ phiếu; giá ĐÃ ĐIỀU CHỈNH (cổ tức, chia tách, thưởng) theo nguồn",
+      "so_ma_theo_nguon_toan_bo": {
+        "KBS": 191,
+        "VNDirect": 1516
+      },
+      "sha256": "879b3f55734137498e435550db0ec7248baf7f9d56c38cb1f10551a6c5ec8801"
+    },
+    "gia_ngay_HOSE_2021_2026.parquet": {
+      "so_dong": 586856,
+      "so_ma": 419,
+      "dung_luong_mb": 7.1,
+      "san": "HOSE",
+      "don_vi": "đồng/cổ phiếu; giá ĐÃ ĐIỀU CHỈNH (cổ tức, chia tách, thưởng) theo nguồn",
+      "so_ma_theo_nguon_toan_bo": {
+        "KBS": 191,
+        "VNDirect": 1516
+      },
+      "sha256": "62f05526bee11eec5520cd8f67cc43b43ec6827d4b11bb08e39e97a8f3070f19"
+    },
+    "bctc_nam_HOSE_2010_2025.parquet": {
+      "so_dong": 1232209,
+      "so_ma": 444,
+      "dung_luong_mb": 5.98,
+      "san": "HOSE",
+      "nguon": "VNDirect api-finfo financial_statements (ANNUAL)",
+      "don_vi": "đồng",
+      "cot": "ma, nam, mo_hinh (1 cân đối, 2 KQKD, 3 LCTT; mô hình khác = DN tài chính), ma_chi_tieu, gia_tri",
+      "sha256": "b8296f043a2f171b4552eaa21eb8f005d0ff014e71a13b68345788ca9f6d31c7"
+    },
+    "gia_ngay_HNX_2016_2020.parquet": {
+      "so_dong": 336613,
+      "so_ma": 296,
+      "dung_luong_mb": 2.92,
+      "san": "HNX",
+      "don_vi": "đồng/cổ phiếu; giá ĐÃ ĐIỀU CHỈNH (cổ tức, chia tách, thưởng) theo nguồn",
+      "so_ma_theo_nguon_toan_bo": {
+        "KBS": 191,
+        "VNDirect": 1516
+      },
+      "sha256": "a1dea4dcaaf7ade41686fdace41ad88eb6d76e0c35855241cfc6295055c56bdd"
+    },
+    "gia_ngay_HNX_2021_2026.parquet": {
+      "so_dong": 444240,
+      "so_ma": 307,
+      "dung_luong_mb": 4.48,
+      "san": "HNX",
+      "don_vi": "đồng/cổ phiếu; giá ĐÃ ĐIỀU CHỈNH (cổ tức, chia tách, thưởng) theo nguồn",
+      "so_ma_theo_nguon_toan_bo": {
+        "KBS": 191,
+        "VNDirect": 1516
+      },
+      "sha256": "f80437697d12a79e6cd1c89efaf35ec6573dd70a5cfa496c5d00f46a661721c1"
+    },
+    "bctc_nam_HNX_2010_2025.parquet": {
+      "so_dong": 929077,
+      "so_ma": 357,
+      "dung_luong_mb": 3.87,
+      "san": "HNX",
+      "nguon": "VNDirect api-finfo financial_statements (ANNUAL)",
+      "don_vi": "đồng",
+      "cot": "ma, nam, mo_hinh (1 cân đối, 2 KQKD, 3 LCTT; mô hình khác = DN tài chính), ma_chi_tieu, gia_tri",
+      "sha256": "d79b81e6dd385fa7667b99816338ae819609bec112412ee804af6fe42e6fc58f"
+    },
+    "gia_ngay_UPCOM_2016_2020.parquet": {
+      "so_dong": 745972,
+      "so_ma": 865,
+      "dung_luong_mb": 4.88,
+      "san": "UPCOM",
+      "don_vi": "đồng/cổ phiếu; giá ĐÃ ĐIỀU CHỈNH (cổ tức, chia tách, thưởng) theo nguồn",
+      "so_ma_theo_nguon_toan_bo": {
+        "KBS": 191,
+        "VNDirect": 1516
+      },
+      "sha256": "3a894ec3d962e631ffac6ca0b63a33bc143fdc2050b050957301c859b9d2e8e3"
+    },
+    "gia_ngay_UPCOM_2021_2026.parquet": {
+      "so_dong": 1172652,
+      "so_ma": 977,
+      "dung_luong_mb": 8.09,
+      "san": "UPCOM",
+      "don_vi": "đồng/cổ phiếu; giá ĐÃ ĐIỀU CHỈNH (cổ tức, chia tách, thưởng) theo nguồn",
+      "so_ma_theo_nguon_toan_bo": {
+        "KBS": 191,
+        "VNDirect": 1516
+      },
+      "sha256": "cab3e549b21e14f5b49a9528b7bc5e1b90cceb5e7b840b0f25bf8177589d2fe5"
+    },
+    "bctc_nam_UPCOM_2010_2025.parquet": {
+      "so_dong": 2605518,
+      "so_ma": 1153,
+      "dung_luong_mb": 10.68,
+      "san": "UPCOM",
+      "nguon": "VNDirect api-finfo financial_statements (ANNUAL)",
+      "don_vi": "đồng",
+      "cot": "ma, nam, mo_hinh (1 cân đối, 2 KQKD, 3 LCTT; mô hình khác = DN tài chính), ma_chi_tieu, gia_tri",
+      "sha256": "6ed5b6c7359cd2b1631f179eed75a6736636b5797480eea63fe5b123ec11f18b"
+    },
+    "chi_tieu_bctc.csv": {
+      "so_dong": 3222,
+      "nguon": "VNDirect api-finfo financial_models",
+      "sha256": "bd6efccd49a4165547949a301704ccd092af12cbed34b152c2e0064af98dc427",
+      "dung_luong_mb": 0.4
+    },
+    "co_tuc.csv": {
+      "so_dong": 5949,
+      "so_ma": 1218,
+      "nguon": "VNDirect api-finfo events",
+      "ghi_chu": "DIVIDEND = cổ tức tiền (đồng/cp); STOCKDIV/KINDDIV = cổ tức cổ phiếu/cổ phiếu thưởng",
+      "sha256": "ab9a0686848c08f34ffaca147832cde63790cf721c43f735f5e9284f3c06d01c",
+      "dung_luong_mb": 0.72
+    }
+  },
+  "gia_dieu_chinh": "Có: giá cổ phiếu VNDirect đã điều chỉnh cổ tức tiền, chia tách, thưởng cổ phiếu. Chỉ số là chỉ số giá.",
+  "lai_suat_tpcp_10_nam": "Nguồn không cung cấp: dùng Rf GIẢ ĐỊNH trong cau_hinh.yaml",
+  "du_mua_ban": "Không có dữ liệu sổ lệnh/dư mua-dư bán.",
+  "ma_khong_co_du_lieu": [
+    {
+      "loai": "gia",
+      "ma": "AGD",
+      "thoi_diem": "2026-12-19 21:45:11",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "ALP",
+      "thoi_diem": "2026-12-19 21:45:14",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "BAS",
+      "thoi_diem": "2026-12-19 21:45:17",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "BCI",
+      "thoi_diem": "2026-12-19 21:45:20",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "BHS",
+      "thoi_diem": "2026-12-19 21:45:23",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "CLP",
+      "thoi_diem": "2026-12-19 21:45:26",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "CSG",
+      "thoi_diem": "2026-12-19 21:45:29",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "DCC",
+      "thoi_diem": "2026-12-19 21:45:32",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "DVD",
+      "thoi_diem": "2026-12-19 21:45:35",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "bctc",
+      "ma": "DVD",
+      "thoi_diem": "2026-12-19 21:45:36",
+      "chi_tiet": NaN
+    },
+    {
+      "loai": "gia",
+      "ma": "FBT",
+      "thoi_diem": "2026-12-19 21:45:39",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "FPC",
+      "thoi_diem": "2026-12-19 21:45:42",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "GTN",
+      "thoi_diem": "2026-12-19 21:45:46",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "HT2",
+      "thoi_diem": "2026-12-19 21:45:49",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "bctc",
+      "ma": "HT2",
+      "thoi_diem": "2026-12-19 21:45:50",
+      "chi_tiet": NaN
+    },
+    {
+      "loai": "gia",
+      "ma": "KSA",
+      "thoi_diem": "2026-12-19 21:45:53",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "MCV",
+      "thoi_diem": "2026-12-19 21:45:56",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "NHS",
+      "thoi_diem": "2026-12-19 21:46:00",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "NHW",
+      "thoi_diem": "2026-12-19 21:46:03",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "NKD",
+      "thoi_diem": "2026-12-19 21:46:06",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "bctc",
+      "ma": "NKD",
+      "thoi_diem": "2026-12-19 21:46:07",
+      "chi_tiet": NaN
+    },
+    {
+      "loai": "gia",
+      "ma": "NVN",
+      "thoi_diem": "2026-12-19 21:46:10",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "PHT",
+      "thoi_diem": "2026-12-19 21:46:13",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "PME",
+      "thoi_diem": "2026-12-19 21:46:16",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "SBC",
+      "thoi_diem": "2026-12-19 21:46:20",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "SEC",
+      "thoi_diem": "2026-12-19 21:46:23",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "TAC",
+      "thoi_diem": "2026-12-19 21:46:26",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "TIC",
+      "thoi_diem": "2026-12-19 21:46:28",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "TRI",
+      "thoi_diem": "2026-12-19 21:46:32",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "VIS",
+      "thoi_diem": "2026-12-19 21:46:35",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "VTF",
+      "thoi_diem": "2026-12-19 21:46:38",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "AGC",
+      "thoi_diem": "2026-12-19 21:46:41",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng (HTTP 400) | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "AVS",
+      "thoi_diem": "2026-12-19 21:46:44",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "BAM",
+      "thoi_diem": "2026-12-19 21:46:47",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "CIC",
+      "thoi_diem": "2026-12-19 21:46:50",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "CTM",
+      "thoi_diem": "2026-12-19 21:46:54",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "CTV",
+      "thoi_diem": "2026-12-19 21:46:57",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "DGL",
+      "thoi_diem": "2026-12-19 21:47:00",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "DHI",
+      "thoi_diem": "2026-12-19 21:47:03",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "DHL",
+      "thoi_diem": "2026-12-19 21:47:06",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "EBA",
+      "thoi_diem": "2026-12-19 21:47:09",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "FDT",
+      "thoi_diem": "2026-12-19 21:47:12",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "GBS",
+      "thoi_diem": "2026-12-19 21:47:15",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "GFC",
+      "thoi_diem": "2026-12-19 21:47:18",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "GHA",
+      "thoi_diem": "2026-12-19 21:47:21",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "HBB",
+      "thoi_diem": "2026-12-19 21:47:24",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "HBE",
+      "thoi_diem": "2026-12-19 21:47:27",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "HHL",
+      "thoi_diem": "2026-12-19 21:47:30",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "HPR",
+      "thoi_diem": "2026-12-19 21:47:33",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "HPS",
+      "thoi_diem": "2026-12-19 21:47:35",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "HSC",
+      "thoi_diem": "2026-12-19 21:47:38",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "bctc",
+      "ma": "HSC",
+      "thoi_diem": "2026-12-19 21:47:39",
+      "chi_tiet": NaN
+    },
+    {
+      "loai": "gia",
+      "ma": "HST",
+      "thoi_diem": "2026-12-19 21:47:42",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "HTB",
+      "thoi_diem": "2026-12-19 21:47:45",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "KBT",
+      "thoi_diem": "2026-12-19 21:47:48",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "KLS",
+      "thoi_diem": "2026-12-19 21:47:51",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "KMF",
+      "thoi_diem": "2026-12-19 21:47:54",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "bctc",
+      "ma": "KMF",
+      "thoi_diem": "2026-12-19 21:47:55",
+      "chi_tiet": NaN
+    },
+    {
+      "loai": "gia",
+      "ma": "MAX",
+      "thoi_diem": "2026-12-19 21:47:58",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "MCL",
+      "thoi_diem": "2026-12-19 21:48:01",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "MIH",
+      "thoi_diem": "2026-12-19 21:48:04",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "MNC",
+      "thoi_diem": "2026-12-19 21:48:07",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "MSC",
+      "thoi_diem": "2026-12-19 21:48:10",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "NIS",
+      "thoi_diem": "2026-12-19 21:48:13",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "NLC",
+      "thoi_diem": "2026-12-19 21:48:16",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "NSN",
+      "thoi_diem": "2026-12-19 21:48:19",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "NVC",
+      "thoi_diem": "2026-12-19 21:48:22",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "RHC",
+      "thoi_diem": "2026-12-19 21:48:25",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "S64",
+      "thoi_diem": "2026-12-19 21:48:27",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "S91",
+      "thoi_diem": "2026-12-19 21:48:30",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "SDS",
+      "thoi_diem": "2026-12-19 21:48:33",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "SEL",
+      "thoi_diem": "2026-12-19 21:48:36",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "SKS",
+      "thoi_diem": "2026-12-19 21:48:39",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "SME",
+      "thoi_diem": "2026-12-19 21:48:42",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "SNG",
+      "thoi_diem": "2026-12-19 21:48:45",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "SSS",
+      "thoi_diem": "2026-12-19 21:48:48",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "SVS",
+      "thoi_diem": "2026-12-19 21:48:51",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "TAS",
+      "thoi_diem": "2026-12-19 21:48:54",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "TCS",
+      "thoi_diem": "2026-12-19 21:48:57",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "THV",
+      "thoi_diem": "2026-12-19 21:49:00",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "TLC",
+      "thoi_diem": "2026-12-19 21:49:03",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "TSM",
+      "thoi_diem": "2026-12-19 21:49:06",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "VCH",
+      "thoi_diem": "2026-12-19 21:49:09",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "VCV",
+      "thoi_diem": "2026-12-19 21:49:12",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "YSC",
+      "thoi_diem": "2026-12-19 21:49:15",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "bctc",
+      "ma": "HAV",
+      "thoi_diem": "2026-12-20 09:59:47",
+      "chi_tiet": NaN
+    },
+    {
+      "loai": "gia",
+      "ma": "AC4",
+      "thoi_diem": "2026-12-20 10:09:16",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "AFC",
+      "thoi_diem": "2026-12-20 10:09:20",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "AQN",
+      "thoi_diem": "2026-12-20 10:09:33",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "ASD",
+      "thoi_diem": "2026-12-20 10:09:40",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "ATD",
+      "thoi_diem": "2026-12-20 10:09:47",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "AUM",
+      "thoi_diem": "2026-12-20 10:09:51",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "BCO",
+      "thoi_diem": "2026-12-20 10:10:05",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "BDC",
+      "thoi_diem": "2026-12-20 10:10:12",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "BDF",
+      "thoi_diem": "2026-12-20 10:10:16",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "BDP",
+      "thoi_diem": "2026-12-20 10:10:21",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "BGM",
+      "thoi_diem": "2026-12-20 10:10:25",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "BHV",
+      "thoi_diem": "2026-12-20 10:10:32",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "BLU",
+      "thoi_diem": "2026-12-20 10:10:42",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "bctc",
+      "ma": "BLU",
+      "thoi_diem": "2026-12-20 10:10:43",
+      "chi_tiet": NaN
+    },
+    {
+      "loai": "gia",
+      "ma": "BM9",
+      "thoi_diem": "2026-12-20 10:10:49",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "BPW",
+      "thoi_diem": "2026-12-20 10:10:56",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "BTC",
+      "thoi_diem": "2026-12-20 10:11:00",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "BTR",
+      "thoi_diem": "2026-12-20 10:11:06",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "BUD",
+      "thoi_diem": "2026-12-20 10:11:11",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "BXD",
+      "thoi_diem": "2026-12-20 10:11:15",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "BXT",
+      "thoi_diem": "2026-12-20 10:11:19",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "bctc",
+      "ma": "BXT",
+      "thoi_diem": "2026-12-20 10:11:20",
+      "chi_tiet": NaN
+    },
+    {
+      "loai": "gia",
+      "ma": "C36",
+      "thoi_diem": "2026-12-20 10:11:29",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "C71",
+      "thoi_diem": "2026-12-20 10:11:33",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "CAM",
+      "thoi_diem": "2026-12-20 10:11:40",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "CBC",
+      "thoi_diem": "2026-12-20 10:11:45",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "CCH",
+      "thoi_diem": "2026-12-20 10:11:54",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "CEC",
+      "thoi_diem": "2026-12-20 10:12:04",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "CER",
+      "thoi_diem": "2026-12-20 10:12:11",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "CFC",
+      "thoi_diem": "2026-12-20 10:12:15",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "CGP",
+      "thoi_diem": "2026-12-20 10:12:23",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "CKH",
+      "thoi_diem": "2026-12-20 10:12:27",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "CLS",
+      "thoi_diem": "2026-12-20 10:12:34",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "CNH",
+      "thoi_diem": "2026-12-20 10:12:38",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "CPW",
+      "thoi_diem": "2026-12-20 10:12:42",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "CT5",
+      "thoi_diem": "2026-12-20 10:12:46",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "CVC",
+      "thoi_diem": "2026-12-20 10:12:56",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "CVH",
+      "thoi_diem": "2026-12-20 10:13:00",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "CVP",
+      "thoi_diem": "2026-12-20 10:13:04",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "CXH",
+      "thoi_diem": "2026-12-20 10:13:08",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "CZC",
+      "thoi_diem": "2026-12-20 10:13:15",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "D26",
+      "thoi_diem": "2026-12-20 10:13:22",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "DAP",
+      "thoi_diem": "2026-12-20 10:13:32",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "DBF",
+      "thoi_diem": "2026-12-20 10:13:39",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "DBW",
+      "thoi_diem": "2026-12-20 10:13:46",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "DCD",
+      "thoi_diem": "2026-12-20 10:13:50",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "DCI",
+      "thoi_diem": "2026-12-20 10:13:54",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "DFS",
+      "thoi_diem": "2026-12-20 10:13:58",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "DKH",
+      "thoi_diem": "2026-12-20 10:14:01",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "DKP",
+      "thoi_diem": "2026-12-20 10:14:05",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "DLC",
+      "thoi_diem": "2026-12-20 10:14:12",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "DLM",
+      "thoi_diem": "2026-12-20 10:14:16",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "DLV",
+      "thoi_diem": "2026-12-20 10:14:20",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "DNB",
+      "thoi_diem": "2026-12-20 10:14:27",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "DNF",
+      "thoi_diem": "2026-12-20 10:14:31",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "DNR",
+      "thoi_diem": "2026-12-20 10:14:34",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "DNS",
+      "thoi_diem": "2026-12-20 10:14:38",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "DNY",
+      "thoi_diem": "2026-12-20 10:14:43",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "DSS",
+      "thoi_diem": "2026-12-20 10:14:54",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "DTN",
+      "thoi_diem": "2026-12-20 10:15:08",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "DVH",
+      "thoi_diem": "2026-12-20 10:15:13",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "DX2",
+      "thoi_diem": "2026-12-20 10:15:19",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "DXD",
+      "thoi_diem": "2026-12-20 10:15:22",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "FSC",
+      "thoi_diem": "2026-12-20 10:15:47",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "GGS",
+      "thoi_diem": "2026-12-20 10:16:01",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "GQN",
+      "thoi_diem": "2026-12-20 10:16:05",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "bctc",
+      "ma": "GQN",
+      "thoi_diem": "2026-12-20 10:16:06",
+      "chi_tiet": NaN
+    },
+    {
+      "loai": "gia",
+      "ma": "GTC",
+      "thoi_diem": "2026-12-20 10:16:09",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "GTK",
+      "thoi_diem": "2026-12-20 10:16:16",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "bctc",
+      "ma": "GTK",
+      "thoi_diem": "2026-12-20 10:16:17",
+      "chi_tiet": NaN
+    },
+    {
+      "loai": "gia",
+      "ma": "HAB",
+      "thoi_diem": "2026-12-20 10:16:20",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "HAW",
+      "thoi_diem": "2026-12-20 10:16:31",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "bctc",
+      "ma": "HAW",
+      "thoi_diem": "2026-12-20 10:16:32",
+      "chi_tiet": NaN
+    },
+    {
+      "loai": "gia",
+      "ma": "HBI",
+      "thoi_diem": "2026-12-20 10:16:35",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "HBW",
+      "thoi_diem": "2026-12-20 10:16:39",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "HCS",
+      "thoi_diem": "2026-12-20 10:16:46",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "HD3",
+      "thoi_diem": "2026-12-20 10:16:50",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "bctc",
+      "ma": "HD3",
+      "thoi_diem": "2026-12-20 10:16:51",
+      "chi_tiet": NaN
+    },
+    {
+      "loai": "gia",
+      "ma": "HDS",
+      "thoi_diem": "2026-12-20 10:16:58",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "HFS",
+      "thoi_diem": "2026-12-20 10:17:06",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "HFT",
+      "thoi_diem": "2026-12-20 10:17:10",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "HGA",
+      "thoi_diem": "2026-12-20 10:17:15",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "HGC",
+      "thoi_diem": "2026-12-20 10:17:19",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "HGR",
+      "thoi_diem": "2026-12-20 10:17:23",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "bctc",
+      "ma": "HGR",
+      "thoi_diem": "2026-12-20 10:17:24",
+      "chi_tiet": NaN
+    },
+    {
+      "loai": "gia",
+      "ma": "HHA",
+      "thoi_diem": "2026-12-20 10:17:29",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "HIZ",
+      "thoi_diem": "2026-12-20 10:17:40",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "HKC",
+      "thoi_diem": "2026-12-20 10:17:44",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "HNE",
+      "thoi_diem": "2026-12-20 10:18:01",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "HPL",
+      "thoi_diem": "2026-12-20 10:18:09",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "HPU",
+      "thoi_diem": "2026-12-20 10:18:16",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "HRG",
+      "thoi_diem": "2026-12-20 10:18:20",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "bctc",
+      "ma": "HTH",
+      "thoi_diem": "2026-12-20 10:18:31",
+      "chi_tiet": NaN
+    },
+    {
+      "loai": "gia",
+      "ma": "HTK",
+      "thoi_diem": "2026-12-20 10:18:34",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "HTU",
+      "thoi_diem": "2026-12-20 10:18:44",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "HTW",
+      "thoi_diem": "2026-12-20 10:18:48",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "HUX",
+      "thoi_diem": "2026-12-20 10:18:52",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "bctc",
+      "ma": "HUX",
+      "thoi_diem": "2026-12-20 10:18:53",
+      "chi_tiet": NaN
+    },
+    {
+      "loai": "gia",
+      "ma": "HVC",
+      "thoi_diem": "2026-12-20 10:18:56",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "I10",
+      "thoi_diem": "2026-12-20 10:19:03",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "IBN",
+      "thoi_diem": "2026-12-20 10:19:12",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "IDN",
+      "thoi_diem": "2026-12-20 10:19:16",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "IFC",
+      "thoi_diem": "2026-12-20 10:19:20",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "IKH",
+      "thoi_diem": "2026-12-20 10:19:28",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "IMT",
+      "thoi_diem": "2026-12-20 10:19:33",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "IPH",
+      "thoi_diem": "2026-12-20 10:19:42",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "JSC",
+      "thoi_diem": "2026-12-20 10:19:46",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "KBE",
+      "thoi_diem": "2026-12-20 10:19:53",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "KDF",
+      "thoi_diem": "2026-12-20 10:20:01",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "KGU",
+      "thoi_diem": "2026-12-20 10:20:04",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "KSC",
+      "thoi_diem": "2026-12-20 10:20:24",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "KSE",
+      "thoi_diem": "2026-12-20 10:20:28",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "KSK",
+      "thoi_diem": "2026-12-20 10:20:36",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "KSS",
+      "thoi_diem": "2026-12-20 10:20:41",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "KTB",
+      "thoi_diem": "2026-12-20 10:20:44",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "KTU",
+      "thoi_diem": "2026-12-20 10:20:47",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "KTW",
+      "thoi_diem": "2026-12-20 10:20:50",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "KWA",
+      "thoi_diem": "2026-12-20 10:20:53",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "LYF",
+      "thoi_diem": "2026-12-20 10:21:18",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "MCD",
+      "thoi_diem": "2026-12-20 10:21:24",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "bctc",
+      "ma": "MCD",
+      "thoi_diem": "2026-12-20 10:21:25",
+      "chi_tiet": NaN
+    },
+    {
+      "loai": "gia",
+      "ma": "MCT",
+      "thoi_diem": "2026-12-20 10:21:30",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "MDN",
+      "thoi_diem": "2026-12-20 10:21:33",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "MDT",
+      "thoi_diem": "2026-12-20 10:21:36",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "bctc",
+      "ma": "MDT",
+      "thoi_diem": "2026-12-20 10:21:36",
+      "chi_tiet": NaN
+    },
+    {
+      "loai": "gia",
+      "ma": "MHP",
+      "thoi_diem": "2026-12-20 10:21:44",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "bctc",
+      "ma": "MHP",
+      "thoi_diem": "2026-12-20 10:21:44",
+      "chi_tiet": NaN
+    },
+    {
+      "loai": "gia",
+      "ma": "MHY",
+      "thoi_diem": "2026-12-20 10:21:47",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "MJC",
+      "thoi_diem": "2026-12-20 10:21:52",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "bctc",
+      "ma": "MJC",
+      "thoi_diem": "2026-12-20 10:21:53",
+      "chi_tiet": NaN
+    },
+    {
+      "loai": "gia",
+      "ma": "MKT",
+      "thoi_diem": "2026-12-20 10:21:55",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "MLN",
+      "thoi_diem": "2026-12-20 10:21:58",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "MMC",
+      "thoi_diem": "2026-12-20 10:22:01",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "MTM",
+      "thoi_diem": "2026-12-20 10:22:07",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "MTX",
+      "thoi_diem": "2026-12-20 10:22:11",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "MVY",
+      "thoi_diem": "2026-12-20 10:22:15",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "MXC",
+      "thoi_diem": "2026-12-20 10:22:18",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "NBR",
+      "thoi_diem": "2026-12-20 10:22:21",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "NBS",
+      "thoi_diem": "2026-12-20 10:22:24",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "NCP",
+      "thoi_diem": "2026-12-20 10:22:27",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "NHN",
+      "thoi_diem": "2026-12-20 10:22:37",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "bctc",
+      "ma": "NHN",
+      "thoi_diem": "2026-12-20 10:22:38",
+      "chi_tiet": NaN
+    },
+    {
+      "loai": "gia",
+      "ma": "NMK",
+      "thoi_diem": "2026-12-20 10:22:43",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "NNB",
+      "thoi_diem": "2026-12-20 10:22:46",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "NNQ",
+      "thoi_diem": "2026-12-20 10:22:52",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "NPH",
+      "thoi_diem": "2026-12-20 10:22:55",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "NPS",
+      "thoi_diem": "2026-12-20 10:22:58",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "NSP",
+      "thoi_diem": "2026-12-20 10:23:08",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "NTR",
+      "thoi_diem": "2026-12-20 10:23:14",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "PBK",
+      "thoi_diem": "2026-12-20 10:23:17",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "PDT",
+      "thoi_diem": "2026-12-20 10:23:22",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "PFV",
+      "thoi_diem": "2026-12-20 10:23:28",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "PKR",
+      "thoi_diem": "2026-12-20 10:23:35",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "PPG",
+      "thoi_diem": "2026-12-20 10:23:39",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "PTK",
+      "thoi_diem": "2026-12-20 10:23:47",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "bctc",
+      "ma": "PTN",
+      "thoi_diem": "2026-12-20 10:23:50",
+      "chi_tiet": NaN
+    },
+    {
+      "loai": "gia",
+      "ma": "PYU",
+      "thoi_diem": "2026-12-20 10:23:59",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "QBR",
+      "thoi_diem": "2026-12-20 10:24:02",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "REM",
+      "thoi_diem": "2026-12-20 10:24:15",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "RHN",
+      "thoi_diem": "2026-12-20 10:24:21",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "RLC",
+      "thoi_diem": "2026-12-20 10:24:24",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "RTH",
+      "thoi_diem": "2026-12-20 10:24:27",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "RTS",
+      "thoi_diem": "2026-12-20 10:24:30",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "S33",
+      "thoi_diem": "2026-12-20 10:24:35",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "SCA",
+      "thoi_diem": "2026-12-20 10:24:43",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "SCH",
+      "thoi_diem": "2026-12-20 10:24:46",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "SCV",
+      "thoi_diem": "2026-12-20 10:24:50",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "SDE",
+      "thoi_diem": "2026-12-20 10:25:02",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "SDF",
+      "thoi_diem": "2026-12-20 10:25:05",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "SDI",
+      "thoi_diem": "2026-12-20 10:25:10",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "SFT",
+      "thoi_diem": "2026-12-20 10:25:19",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "SHV",
+      "thoi_diem": "2026-12-20 10:25:28",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "SLC",
+      "thoi_diem": "2026-12-20 10:25:37",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "SON",
+      "thoi_diem": "2026-12-20 10:25:43",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "SOV",
+      "thoi_diem": "2026-12-20 10:25:45",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "STU",
+      "thoi_diem": "2026-12-20 10:26:11",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "STV",
+      "thoi_diem": "2026-12-20 10:26:14",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "SUM",
+      "thoi_diem": "2026-12-20 10:26:17",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "SVL",
+      "thoi_diem": "2026-12-20 10:26:20",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "T12",
+      "thoi_diem": "2026-12-20 10:26:23",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "TBN",
+      "thoi_diem": "2026-12-20 10:26:41",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "TEC",
+      "thoi_diem": "2026-12-20 10:26:48",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "THR",
+      "thoi_diem": "2026-12-20 10:26:54",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "TND",
+      "thoi_diem": "2026-12-20 10:27:10",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "TNY",
+      "thoi_diem": "2026-12-20 10:27:18",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "TS5",
+      "thoi_diem": "2026-12-20 10:27:27",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "TTJ",
+      "thoi_diem": "2026-12-20 10:27:29",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "TTR",
+      "thoi_diem": "2026-12-20 10:27:35",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "TTV",
+      "thoi_diem": "2026-12-20 10:27:38",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "TVU",
+      "thoi_diem": "2026-12-20 10:27:44",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "UTT",
+      "thoi_diem": "2026-12-20 10:27:51",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "VDM",
+      "thoi_diem": "2026-12-20 10:28:13",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "VEE",
+      "thoi_diem": "2026-12-20 10:28:22",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "VHI",
+      "thoi_diem": "2026-12-20 10:28:26",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "VIA",
+      "thoi_diem": "2026-12-20 10:28:29",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "VNN",
+      "thoi_diem": "2026-12-20 10:28:44",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "VPK",
+      "thoi_diem": "2026-12-20 10:28:50",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "VSP",
+      "thoi_diem": "2026-12-20 10:28:53",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "VT1",
+      "thoi_diem": "2026-12-20 10:28:57",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "VT8",
+      "thoi_diem": "2026-12-20 10:29:00",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "WTN",
+      "thoi_diem": "2026-12-20 10:29:08",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "X18",
+      "thoi_diem": "2026-12-20 10:29:12",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    },
+    {
+      "loai": "gia",
+      "ma": "YRC",
+      "thoi_diem": "2026-12-20 10:29:17",
+      "chi_tiet": "VNDirect: rỗng | KBS: rỗng | DNSE: rỗng (HTTP 400)"
+    }
+  ],
+  "ma_loi_chua_tai_duoc": [],
+  "song_sot": "ĐÃ xử lý một phần: danh sách gồm mã đã huỷ niêm yết mà nguồn VNDirect còn lưu (giá tới ngày huỷ)."
+}

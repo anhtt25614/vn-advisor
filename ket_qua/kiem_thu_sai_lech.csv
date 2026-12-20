@@ -1,0 +1,5 @@
+sai_lech,trang_thai,cach_xu_ly
+Nhìn trước (look-ahead),ĐÃ xử lý,"Bảng đặc trưng theo thời điểm: BCTC năm N chỉ dùng từ tháng 5/N+1, giá/rủi ro tới cuối tháng trước; ước lượng danh mục chỉ dùng dữ liệu tới t−1; kiểm bằng tests/test_nghiem_thu.py"
+Sống sót và chọn lọc danh sách,ĐÃ xử lý MỘT PHẦN,"Danh sách gồm 459 mã đã huỷ niêm yết, 191 mã trong đó còn giá ở nguồn và được dùng tới ngày ngừng giao dịch; mã huỷ niêm yết mà nguồn không còn giá vẫn thiếu; không mô phỏng giá trị thu hồi khi huỷ."
+Đào bới dữ liệu (data snooping),ĐÃ xử lý,"Ngưỡng mặc định cố định từ slide/đề bài đặt trước trong cau_hinh.yaml; chỉ thử độ nhạy phí 0,1% và 0,5%; web có bộ đếm số cấu hình đã thử trong phiên kèm cảnh báo"
+Bỏ qua chi phí,ĐÃ xử lý,Phí 0.3% trên phần danh mục thay đổi mỗi lần tái cân bằng; mã thanh khoản thấp còn rủi ro trượt giá lớn hơn mức phí giả định

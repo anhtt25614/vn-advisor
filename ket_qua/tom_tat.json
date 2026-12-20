@@ -1,0 +1,640 @@
+{
+  "dong_chay": [
+    {
+      "buoc": "Danh sách mã (HOSE, HNX, UPCoM, gồm đã huỷ niêm yết)",
+      "so_ma": 1975,
+      "so_dong": 1975
+    },
+    {
+      "buoc": "Giá ngày đã tải",
+      "so_ma": 1707,
+      "so_dong": 3705212
+    },
+    {
+      "buoc": "BCTC năm đã tải (dòng chỉ tiêu)",
+      "so_ma": 1954,
+      "so_dong": 4766804
+    },
+    {
+      "buoc": "Sau kiểm tra chất lượng giá (bỏ mã bị chặn)",
+      "so_ma": 1660,
+      "so_dong": 3602927
+    },
+    {
+      "buoc": "Lợi suất tháng (tháng × mã có ≥ 1 tháng)",
+      "so_ma": 1675,
+      "so_dong": 158172
+    },
+    {
+      "buoc": "BCTC phi tài chính sau khi bỏ (mã, năm) lỗi",
+      "so_ma": 1852,
+      "so_dong": 23149
+    }
+  ],
+  "chat_luong": {
+    "so_ma_bi_chan": 47,
+    "ma_bi_chan": [
+      "BCF",
+      "BIO",
+      "BLN",
+      "BMD",
+      "BTH",
+      "CC4",
+      "CID",
+      "DAC",
+      "DCF",
+      "DNM",
+      "DXL",
+      "EME",
+      "GVT",
+      "H11",
+      "HAF",
+      "HCI",
+      "HES",
+      "HFB",
+      "HFC",
+      "HLB",
+      "HWS",
+      "IHK",
+      "KTL",
+      "MGG",
+      "NOS",
+      "NVP",
+      "PCM",
+      "PID",
+      "POB",
+      "PRO",
+      "PTH",
+      "PXA",
+      "RAT",
+      "RCC",
+      "SD8",
+      "SDJ",
+      "SPA",
+      "TNW",
+      "TSD",
+      "TVH",
+      "V11",
+      "VGR",
+      "VLP",
+      "VNX",
+      "VTS",
+      "YBC",
+      "YTC"
+    ],
+    "so_ma_nam_bctc_bi_loai": 7,
+    "ty_le_cfo_am": 0.31590084643288996,
+    "so_ma_tai_chinh": 93,
+    "so_kiem_tra": 15,
+    "so_loi_nang": 4
+  },
+  "fscore": {
+    "so_quan_sat": 20736,
+    "nam": [
+      2011,
+      2025
+    ],
+    "phan_bo_so_tin_hieu": {
+      "5": 70,
+      "6": 1798,
+      "7": 131,
+      "8": 213,
+      "9": 18524
+    }
+  },
+  "dac_trung": {
+    "so_dong": 222176,
+    "so_cot": 41,
+    "thang_dau": "2016-02",
+    "thang_hien_tai": "2026-12",
+    "thang_du_lieu_gia_cuoi": "2026-11"
+  },
+  "capm": {
+    "so_ma": 1427,
+    "beta_trung_vi": 0.4533490029348338,
+    "r2_trung_vi": 0.03757257357844068,
+    "so_alpha_y_nghia_tho": 78,
+    "so_alpha_y_nghia_bh": 0,
+    "so_vuot_troi_bh": 0,
+    "ky_vong_ngau_nhien_5pct": 71.35000000000001,
+    "so_ma_60_thang": 1285,
+    "so_alpha_y_nghia_bh_60_thang": 4,
+    "ls_vnindex_nam": 0.12358165731798322,
+    "rf_nam": 0.0486,
+    "ty_le_jb_bac_bo": 0.9067974772249474,
+    "ty_le_bp_bac_bo": 0.0700770847932726,
+    "so_ma_phi_tuyen_reset": 95,
+    "so_ma_kiem_reset": 1427
+  },
+  "vnindex": {
+    "tb_nam": 0.12358165731798322,
+    "do_lech_nam": 0.20247731604734837,
+    "var95_lich_su": 0.08841054963367177,
+    "var95_tham_so": 0.08585205238742476,
+    "sut_giam_toi_da": -0.4358854281967881
+  },
+  "kiem_chung_fscore": {
+    "so_qs": 2029,
+    "spearman": -0.0018020380810158643,
+    "p_spearman": 0.9353450816532318,
+    "chenh_cao_thap": -0.003986465786475171,
+    "p_welch": 0.9426334560010752,
+    "so_nam_cao_hon_thap": 3,
+    "so_nam": 8,
+    "nam": [
+      2018,
+      2025
+    ]
+  },
+  "kiem_chung_buffett": {
+    "so_qs": 1999,
+    "chenh_dat_khong_dat": 0.053961948919902754,
+    "p_welch": 0.23706638790857953,
+    "so_nam_dat_hon": 6,
+    "so_nam": 8
+  },
+  "loc": {
+    "thang": "2026-12",
+    "ma_bam_cau_hinh": "539c9b78389a",
+    "tang": {
+      "Mã có lịch sử giá trong bảng phân tích (lấy từ danh sách cổ phiếu ban đầu HOSE, HNX, UPCoM)": 1696,
+      "Thuộc sàn được chọn (HOSE, HNX, UPCOM)": 1696,
+      "Có giao dịch tháng gần nhất": 1505,
+      "Qua kiểm tra chất lượng dữ liệu": 1465,
+      "Đủ thanh khoản (GTGD bình quân ≥ 1 tỷ đồng)": 278,
+      "Đủ 36 tháng lợi suất = NHÓM CỔ PHIẾU ĐỦ ĐIỀU KIỆN PHÂN TÍCH": 260,
+      "  trong đó phi tài chính có F-Score": 211,
+      "  trong đó phi tài chính đủ 5 năm BCTC (chấm được Buffett)": 208,
+      "  trong đó doanh nghiệp tài chính (không chấm F-Score/Buffett)": 49
+    },
+    "pheu": {
+      "Nhóm cổ phiếu đủ điều kiện phân tích": 260,
+      "+ Thanh khoản: GTGD bình quân 60 phiên >= 1 tỷ đồng": 260,
+      "+ F-Score quy đổi (trên 9) >= 3 /9": 207,
+      "+ ROE bình quân 5 năm >= 15 %": 66,
+      "+ ROE năm thấp nhất (5 năm) >= 10 %": 44,
+      "+ Nợ phải trả / tổng tài sản <= 50 %": 25,
+      "+ Độ ổn định lợi nhuận: phân vị σROA <= 50 phân vị %": 7
+    },
+    "du_dieu_kien_theo_san": {
+      "HNX": 43,
+      "HOSE": 180,
+      "UPCOM": 37
+    },
+    "so_dat": 7,
+    "top": [
+      "PNJ",
+      "MCH",
+      "VNM",
+      "SAB",
+      "TLG",
+      "NTP",
+      "MVN"
+    ],
+    "diem_top": {
+      "PNJ": 75.38,
+      "MCH": 71.71,
+      "VNM": 71.68,
+      "SAB": 69.37,
+      "TLG": 66.95,
+      "NTP": 64.46,
+      "MVN": 55.46
+    }
+  },
+  "danh_muc": {
+    "danh_sach": [
+      "PNJ",
+      "MCH",
+      "VNM",
+      "SAB",
+      "TLG",
+      "NTP",
+      "MVN"
+    ],
+    "canh_bao_rang_buoc": null,
+    "muc_tieu": "Sharpe cao nhất",
+    "che_do_mu": "thu_hep",
+    "lambda": 0.5,
+    "che_do_sigma": "ledoit_wolf",
+    "ty_trong": {
+      "Chia đều": {
+        "PNJ": 0.142857,
+        "MCH": 0.142857,
+        "VNM": 0.142857,
+        "SAB": 0.142857,
+        "TLG": 0.142857,
+        "NTP": 0.142857,
+        "MVN": 0.142857
+      },
+      "Rủi ro thấp nhất": {
+        "PNJ": 0.110625,
+        "MCH": 0.127986,
+        "VNM": 0.198166,
+        "SAB": 0.182242,
+        "TLG": 0.175073,
+        "NTP": 0.155907,
+        "MVN": 0.05
+      },
+      "Sharpe cao nhất": {
+        "PNJ": 0.05,
+        "MCH": 0.351899,
+        "VNM": 0.05,
+        "SAB": 0.05,
+        "TLG": 0.102851,
+        "NTP": 0.176264,
+        "MVN": 0.218985
+      }
+    },
+    "hieu_suat": {
+      "Chia đều": {
+        "loi_suat": 0.07514722901313536,
+        "do_lech": 0.1976707254901063,
+        "sharpe": 0.13430025587913416,
+        "so_ma_hieu_dung": 7.0,
+        "ty_so_da_dang_hoa": 2.2882949147701197
+      },
+      "Rủi ro thấp nhất": {
+        "loi_suat": 0.06134166817964145,
+        "do_lech": 0.17973579215011803,
+        "sharpe": 0.07089110091661331,
+        "so_ma_hieu_dung": 6.306837854195441,
+        "ty_so_da_dang_hoa": 2.3413984219444233
+      },
+      "Sharpe cao nhất": {
+        "loi_suat": 0.12266874901096861,
+        "do_lech": 0.2569816786775394,
+        "sharpe": 0.2882257964541903,
+        "so_ma_hieu_dung": 4.526216414004311,
+        "ty_so_da_dang_hoa": 1.8698051045004132
+      }
+    },
+    "hoi_tu": {
+      "Rủi ro thấp nhất": {
+        "hoi_tu": true,
+        "so_diem_hoi_tu": 5,
+        "so_diem": 5
+      },
+      "Sharpe cao nhất": {
+        "hoi_tu": true,
+        "so_diem_hoi_tu": 5,
+        "so_diem": 5
+      }
+    },
+    "thang_uoc_luong": [
+      "2021-12",
+      "2026-11"
+    ],
+    "so_thang_uoc_luong": 60,
+    "so_dieu_kien_lw": 3.4753198688699154,
+    "so_dieu_kien_mau": 35.94250616928697,
+    "ty_le_se_tren_mu_trung_vi": 1.2000181709502504,
+    "bootstrap_do_lech_ty_trong": {
+      "PNJ": 0.0593,
+      "MCH": 0.136,
+      "VNM": 0.065,
+      "SAB": 0.0494,
+      "TLG": 0.1287,
+      "NTP": 0.1358,
+      "MVN": 0.1293
+    },
+    "rang_buoc_cham": {
+      "PNJ": "sàn",
+      "MCH": "",
+      "VNM": "sàn",
+      "SAB": "sàn",
+      "TLG": "",
+      "NTP": "",
+      "MVN": ""
+    },
+    "tien_mat_con_lai": 730000.0,
+    "ngay_gia": "2026-12-18"
+  },
+  "kiem_thu": {
+    "thang_dau": "2018-05",
+    "thang_cuoi": "2026-11",
+    "moc_cat": "2020-12",
+    "chi_so": {
+      "Học (≤ mốc cắt) | Chia đều toàn bộ nhóm đủ điều kiện": {
+        "cagr": 0.119018227753799,
+        "do_lech_nam": 0.2824930230767626,
+        "sharpe": 0.3638033687466714,
+        "sut_giam_lon_nhat": -0.3294906419792907
+      },
+      "Dữ liệu mới (> mốc cắt) | Chia đều toàn bộ nhóm đủ điều kiện": {
+        "cagr": 0.021933011281030534,
+        "do_lech_nam": 0.26922142152916395,
+        "sharpe": 0.03489940994090289,
+        "sut_giam_lon_nhat": -0.5310862797867741
+      },
+      "Toàn kỳ | Chia đều toàn bộ nhóm đủ điều kiện": {
+        "cagr": 0.05115747278296223,
+        "do_lech_nam": 0.2723087762624946,
+        "sharpe": 0.1410375556710914,
+        "sut_giam_lon_nhat": -0.5310862797867743
+      },
+      "Học (≤ mốc cắt) | Lọc + Chia đều": {
+        "cagr": 0.06047229490798789,
+        "do_lech_nam": 0.20958182860327068,
+        "sharpe": 0.15269461002778933,
+        "sut_giam_lon_nhat": -0.21990480654320577
+      },
+      "Dữ liệu mới (> mốc cắt) | Lọc + Chia đều": {
+        "cagr": 0.0919511286398258,
+        "do_lech_nam": 0.18146019247070636,
+        "sharpe": 0.3067135811175801,
+        "sut_giam_lon_nhat": -0.243279940626419
+      },
+      "Toàn kỳ | Lọc + Chia đều": {
+        "cagr": 0.08207251686836137,
+        "do_lech_nam": 0.1896238651437716,
+        "sharpe": 0.25475379817811755,
+        "sut_giam_lon_nhat": -0.2432799406264191
+      },
+      "Học (≤ mốc cắt) | Lọc + Rủi ro thấp nhất": {
+        "cagr": 0.08422686761482079,
+        "do_lech_nam": 0.21040498922852657,
+        "sharpe": 0.2589069465571086,
+        "sut_giam_lon_nhat": -0.21990480654320577
+      },
+      "Dữ liệu mới (> mốc cắt) | Lọc + Rủi ro thấp nhất": {
+        "cagr": 0.11146934205897452,
+        "do_lech_nam": 0.17151958234732137,
+        "sharpe": 0.4187271157834716,
+        "sut_giam_lon_nhat": -0.23822314808323075
+      },
+      "Toàn kỳ | Lọc + Rủi ro thấp nhất": {
+        "cagr": 0.10293315837064743,
+        "do_lech_nam": 0.18343826054086654,
+        "sharpe": 0.3621452272601655,
+        "sut_giam_lon_nhat": -0.23822314808323097
+      },
+      "Học (≤ mốc cắt) | Lọc + Sharpe cao nhất": {
+        "cagr": 0.06781937853605213,
+        "do_lech_nam": 0.21363639064948053,
+        "sharpe": 0.1858725598781504,
+        "sut_giam_lon_nhat": -0.21990480654320577
+      },
+      "Dữ liệu mới (> mốc cắt) | Lọc + Sharpe cao nhất": {
+        "cagr": 0.1425968864140008,
+        "do_lech_nam": 0.2012984214001648,
+        "sharpe": 0.5205936162432875,
+        "sut_giam_lon_nhat": -0.23923629316102846
+      },
+      "Toàn kỳ | Lọc + Sharpe cao nhất": {
+        "cagr": 0.11882080859631161,
+        "do_lech_nam": 0.20434295319217394,
+        "sharpe": 0.41388227258801413,
+        "sut_giam_lon_nhat": -0.23923629316102824
+      },
+      "Học (≤ mốc cắt) | Buffett": {
+        "cagr": 0.0678193769264459,
+        "do_lech_nam": 0.21363639045302654,
+        "sharpe": 0.18587255275951983,
+        "sut_giam_lon_nhat": -0.21990480654320577
+      },
+      "Dữ liệu mới (> mốc cắt) | Buffett": {
+        "cagr": 0.13923640048017538,
+        "do_lech_nam": 0.20044342086176317,
+        "sharpe": 0.5069756582138863,
+        "sut_giam_lon_nhat": -0.26504294488074176
+      },
+      "Toàn kỳ | Buffett": {
+        "cagr": 0.11655152156875292,
+        "do_lech_nam": 0.20374751170687241,
+        "sharpe": 0.40435101812151875,
+        "sut_giam_lon_nhat": -0.26504294488074176
+      },
+      "Học (≤ mốc cắt) | F-Score cao": {
+        "cagr": 0.04838682302586972,
+        "do_lech_nam": 0.32100437864969183,
+        "sharpe": 0.14636560221229158,
+        "sut_giam_lon_nhat": -0.3898560748939558
+      },
+      "Dữ liệu mới (> mốc cắt) | F-Score cao": {
+        "cagr": -0.0628495391482572,
+        "do_lech_nam": 0.3538562975158138,
+        "sharpe": -0.1484092808121472,
+        "sut_giam_lon_nhat": -0.6526417854249529
+      },
+      "Toàn kỳ | F-Score cao": {
+        "cagr": -0.029616909711911332,
+        "do_lech_nam": 0.3426762613711104,
+        "sharpe": -0.06304222695825626,
+        "sut_giam_lon_nhat": -0.6526417854249531
+      },
+      "Học (≤ mốc cắt) | Mở rộng": {
+        "cagr": 0.47165101567996115,
+        "do_lech_nam": 0.3632219770762139,
+        "sharpe": 1.1190419458296466,
+        "sut_giam_lon_nhat": -0.3575704586112136
+      },
+      "Dữ liệu mới (> mốc cắt) | Mở rộng": {
+        "cagr": -0.006119570363223303,
+        "do_lech_nam": 0.35656768183270116,
+        "sharpe": 0.030455373842838283,
+        "sut_giam_lon_nhat": -0.6556091062635601
+      },
+      "Toàn kỳ | Mở rộng": {
+        "cagr": 0.12278320716404001,
+        "do_lech_nam": 0.3607909223789003,
+        "sharpe": 0.37075388818970645,
+        "sut_giam_lon_nhat": -0.6556091062635601
+      },
+      "Học (≤ mốc cắt) | Cấu hình hiện tại": {
+        "cagr": 0.06781937853605213,
+        "do_lech_nam": 0.21363639064948053,
+        "sharpe": 0.1858725598781504,
+        "sut_giam_lon_nhat": -0.21990480654320577
+      },
+      "Dữ liệu mới (> mốc cắt) | Cấu hình hiện tại": {
+        "cagr": 0.1425968864140008,
+        "do_lech_nam": 0.2012984214001648,
+        "sharpe": 0.5205936162432875,
+        "sut_giam_lon_nhat": -0.23923629316102846
+      },
+      "Toàn kỳ | Cấu hình hiện tại": {
+        "cagr": 0.11882080859631161,
+        "do_lech_nam": 0.20434295319217394,
+        "sharpe": 0.41388227258801413,
+        "sut_giam_lon_nhat": -0.23923629316102824
+      },
+      "Học (≤ mốc cắt) | VN-Index": {
+        "cagr": 0.01884452141409043,
+        "do_lech_nam": 0.25370886465287923,
+        "sharpe": 0.011575221551334117,
+        "sut_giam_lon_nhat": -0.3486280023202539
+      },
+      "Dữ liệu mới (> mốc cắt) | VN-Index": {
+        "cagr": 0.07058576407551387,
+        "do_lech_nam": 0.19237851503219655,
+        "sharpe": 0.19812403162541606,
+        "sut_giam_lon_nhat": -0.3278359185199028
+      },
+      "Toàn kỳ | VN-Index": {
+        "cagr": 0.054235515678435986,
+        "do_lech_nam": 0.2120939740956134,
+        "sharpe": 0.1281776051169512,
+        "sut_giam_lon_nhat": -0.3486280023202539
+      }
+    },
+    "suy_giam_tb": {
+      "Buffett | Dữ liệu mới": 0.4811209520238735,
+      "Buffett | Học": 0.28176690467540083,
+      "Chia đều toàn bộ nhóm đủ điều kiện | Dữ liệu mới": 0.8424709724087412,
+      "Chia đều toàn bộ nhóm đủ điều kiện | Học": 0.5349637287527257,
+      "Cấu hình hiện tại | Dữ liệu mới": 0.42890489802196075,
+      "Cấu hình hiện tại | Học": 0.28176689713581154,
+      "F-Score cao | Dữ liệu mới": 1.1861187919294875,
+      "F-Score cao | Học": 0.524824367754414,
+      "Lọc + Chia đều | Dữ liệu mới": 0.5405553643814937,
+      "Lọc + Chia đều | Học": 0.44096482204594967,
+      "Lọc + Rủi ro thấp nhất | Dữ liệu mới": 0.5489703782838854,
+      "Lọc + Rủi ro thấp nhất | Học": 0.20734882637741014,
+      "Lọc + Sharpe cao nhất | Dữ liệu mới": 0.42890489802196075,
+      "Lọc + Sharpe cao nhất | Học": 0.28176689713581154,
+      "Mở rộng | Dữ liệu mới": 0.68167639039323,
+      "Mở rộng | Học": -0.5725048330166906
+    },
+    "thua_vnindex_toan_ky": false,
+    "do_nhay_phi": {
+      "0.003": 0.11882080859631161,
+      "0.001": 0.12184480615431514,
+      "0.005": 0.11579692581230261
+    }
+  },
+  "du_bao": {
+    "rf_test": {
+      "rmse": 0.15132004737280738,
+      "mae": 0.10266276485705078,
+      "r2_so_voi_ngay_tho": -0.0030848322559193786
+    },
+    "lr_test": {
+      "rmse": 0.1512872131159216,
+      "mae": 0.10255275984903547,
+      "r2_so_voi_ngay_tho": -0.002649569746234315
+    },
+    "rf_train": {
+      "rmse": 0.14913617091473255,
+      "mae": 0.09703944128258198,
+      "r2_so_voi_ngay_tho": 0.02665215245547592
+    },
+    "ngay_tho_test": {
+      "rmse": 0.15108718750320063,
+      "mae": 0.10218934045158776,
+      "r2_so_voi_ngay_tho": 0.0
+    },
+    "ic_rf": 0.00784167978702587,
+    "t_ic_rf": 0.518320968511579,
+    "top_bottom_rf": 0.010010733645137078,
+    "t_top_bottom_rf": 1.6697811140369447,
+    "so_qs_train": 11013,
+    "so_qs_train_truoc_lay_mau": 11013,
+    "so_qs_test": 26138,
+    "thang_train": [
+      "2016-03",
+      "2020-12"
+    ],
+    "thang_test": [
+      "2021-02",
+      "2026-11"
+    ],
+    "ket_luan": "Mô hình KHÔNG tốt hơn phương án ngây thơ ngoài mẫu (R² so với ngây thơ ≤ 0): không đưa vào robot."
+  },
+  "cong_tac_m": {
+    "thang_dau": "2016-11",
+    "thang_cuoi": "2026-11",
+    "so_thang": 121,
+    "so_thang_bat": 82,
+    "ty_le_bat": 0.6776859504132231,
+    "so_lan_doi_trang_thai": 15,
+    "ls_tb_thang_khi_bat": 0.013801624095660745,
+    "ls_tb_thang_khi_tat": -0.00031076072686345515,
+    "p_welch_bat_vs_tat": 0.293776870263019,
+    "theo_cong_tac_m": {
+      "cagr": 0.12375097965307802,
+      "sharpe": 0.5380640901711379,
+      "sut_giam_lon_nhat": -0.17302419835498872,
+      "gia_tri_1_dong": 3.2428237152127113
+    },
+    "mua_va_giu_vnindex": {
+      "cagr": 0.09273549037779638,
+      "sharpe": 0.2994264440096587,
+      "sut_giam_lon_nhat": -0.43588542819678844,
+      "gia_tri_1_dong": 2.4454572358686026
+    }
+  },
+  "robot": {
+    "thang": "2026-12",
+    "dem": {
+      "Tránh": 1188,
+      "Giữ": 277
+    },
+    "mua": [],
+    "cong_tac_m": {
+      "bat": false,
+      "vnindex": 1652.64,
+      "ma": 1786.3199999999997,
+      "thang_du_lieu": "2026-11",
+      "sharpe_vnindex_36": 0.6040952722253141,
+      "thang": "2026-12"
+    },
+    "kiem_chung_gop": {
+      "Giữ": {
+        "so_qs": 3124.0,
+        "ls_tb": 0.048630170947183006,
+        "ls_trung_vi": -0.0539140793686248
+      },
+      "Mua": {
+        "so_qs": 67.0,
+        "ls_tb": 0.23296717619252197,
+        "ls_trung_vi": 0.12662942271880828
+      },
+      "Tránh": {
+        "so_qs": 10223.0,
+        "ls_tb": 0.17964782964006673,
+        "ls_trung_vi": 0.0366608963262165
+      }
+    },
+    "kiem_chung_mua_tranh": {
+      "so_qs": 13414.0,
+      "chenh_cao_thap": 0.05331934655245524,
+      "t_welch": 0.9460686111049132,
+      "p_welch": 0.34745220803087223
+    }
+  },
+  "thong_tin": {
+    "ngay_du_lieu_cuoi": "2026-12-18",
+    "thang_cuoi_du": "2026-11",
+    "thang_dau": "2016-01",
+    "so_thang": 131,
+    "thoi_diem_tai": "2026-12-20 10:29:14",
+    "nguon": "VNDirect (giá, BCTC, danh sách, cổ tức), KBS (chỉ số), Vietcap (ngành ICB)",
+    "so_ma_theo_san": {
+      "HNX": {
+        "tong": 359,
+        "dang_niem_yet": 299,
+        "da_huy": 60,
+        "co_gia": 307,
+        "co_bctc": 357
+      },
+      "HOSE": {
+        "tong": 447,
+        "dang_niem_yet": 412,
+        "da_huy": 35,
+        "co_gia": 419,
+        "co_bctc": 444
+      },
+      "UPCOM": {
+        "tong": 1169,
+        "dang_niem_yet": 805,
+        "da_huy": 364,
+        "co_gia": 981,
+        "co_bctc": 1153
+      }
+    },
+    "rf_nam": 0.0486,
+    "rf_nhan": "GIẢ ĐỊNH, tham khảo demo học phần",
+    "ty_le_tai_xong": 100.0,
+    "thoi_gian_chay_giay": 819.0
+  }
+}

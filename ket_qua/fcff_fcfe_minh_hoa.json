@@ -1,0 +1,44 @@
+{
+  "fcff_0": 300.0,
+  "fcfe_0": 282.0,
+  "re": 0.12560000000000002,
+  "gia_tri_doanh_nghiep": 5269.18905503392,
+  "ty_trong_cuoi_ky_fcff": 0.7375927791872203,
+  "gia_tri_von_chu_tu_fcff": 4469.18905503392,
+  "gia_moi_cp_tu_fcff": 44691.8905503392,
+  "gia_tri_von_chu_tu_fcfe": 4033.781367026632,
+  "gia_moi_cp_tu_fcfe": 40337.81367026632,
+  "nhan": "MINH HOẠ – doanh nghiệp giả định",
+  "tham_so": {
+    "ebit": 500,
+    "thue": 0.2,
+    "khau_hao": 120,
+    "capex": 180,
+    "d_von_luu_dong": 40,
+    "lai_vay": 60,
+    "vay_rong": 30,
+    "no_rong": 800,
+    "so_cp": 0.1,
+    "g_dau": 0.08,
+    "so_nam": 5,
+    "g_dai": 0.04,
+    "wacc": 0.11,
+    "rf": 0.0486,
+    "beta": 1.1,
+    "phan_bu_thi_truong": 0.07,
+    "luoi_g": [
+      0.02,
+      0.03,
+      0.04,
+      0.05,
+      0.06
+    ],
+    "luoi_r": [
+      0.09,
+      0.1,
+      0.11,
+      0.12,
+      0.13
+    ]
+  }
+}

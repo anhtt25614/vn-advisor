@@ -1,0 +1,57 @@
+{
+  "tang_du_dieu_kien": {
+    "Mã có lịch sử giá trong bảng phân tích (lấy từ danh sách cổ phiếu ban đầu HOSE, HNX, UPCoM)": 1696,
+    "Thuộc sàn được chọn (HOSE, HNX, UPCOM)": 1696,
+    "Có giao dịch tháng gần nhất": 1505,
+    "Qua kiểm tra chất lượng dữ liệu": 1465,
+    "Đủ thanh khoản (GTGD bình quân ≥ 1 tỷ đồng)": 278,
+    "Đủ 36 tháng lợi suất = NHÓM CỔ PHIẾU ĐỦ ĐIỀU KIỆN PHÂN TÍCH": 260,
+    "  trong đó phi tài chính có F-Score": 211,
+    "  trong đó phi tài chính đủ 5 năm BCTC (chấm được Buffett)": 208,
+    "  trong đó doanh nghiệp tài chính (không chấm F-Score/Buffett)": 49
+  },
+  "pheu_loc": {
+    "Nhóm cổ phiếu đủ điều kiện phân tích": 260,
+    "+ Thanh khoản: GTGD bình quân 60 phiên >= 1 tỷ đồng": 260,
+    "+ F-Score quy đổi (trên 9) >= 3 /9": 207,
+    "+ ROE bình quân 5 năm >= 15 %": 66,
+    "+ ROE năm thấp nhất (5 năm) >= 10 %": 44,
+    "+ Nợ phải trả / tổng tài sản <= 50 %": 25,
+    "+ Độ ổn định lợi nhuận: phân vị σROA <= 50 phân vị %": 7
+  },
+  "ty_trong_mac_dinh": {
+    "PNJ": 0.05,
+    "MCH": 0.351899,
+    "VNM": 0.05,
+    "SAB": 0.05,
+    "TLG": 0.102851,
+    "NTP": 0.176264,
+    "MVN": 0.218985
+  },
+  "kiem_thu": {
+    "Học (≤ mốc cắt) | Cấu hình hiện tại": {
+      "cagr": 0.06781937853605213,
+      "sharpe": 0.1858725598781504
+    },
+    "Dữ liệu mới (> mốc cắt) | Cấu hình hiện tại": {
+      "cagr": 0.1425968864140008,
+      "sharpe": 0.5205936162432875
+    },
+    "Toàn kỳ | Cấu hình hiện tại": {
+      "cagr": 0.11882080859631161,
+      "sharpe": 0.41388227258801413
+    },
+    "Học (≤ mốc cắt) | VN-Index": {
+      "cagr": 0.01884452141409043,
+      "sharpe": 0.011575221551334117
+    },
+    "Dữ liệu mới (> mốc cắt) | VN-Index": {
+      "cagr": 0.07058576407551387,
+      "sharpe": 0.19812403162541606
+    },
+    "Toàn kỳ | VN-Index": {
+      "cagr": 0.054235515678435986,
+      "sharpe": 0.1281776051169512
+    }
+  }
+}

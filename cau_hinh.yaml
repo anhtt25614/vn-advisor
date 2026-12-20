@@ -1,0 +1,217 @@
+# ===== CẤU HÌNH VN-ADVISOR (mọi tham số tính toán ở đây, không viết cứng trong mã) =====
+
+du_an:
+  ten: "VN-Advisor: trợ lý tư vấn đầu tư cổ phiếu dài hạn"
+  phu_de: "Lọc chất lượng (F-Score, Buffett) · Định giá rủi ro CAPM · Danh mục tối ưu Markowitz · Kiểm thử quá khứ → dữ liệu mới"
+  canh_bao: "Ứng dụng phục vụ học tập, dựa trên dữ liệu quá khứ, không phải khuyến nghị đầu tư."
+  hoc_phan: "MFF4031 · Phân tích đầu tư chứng khoán tự động · Bài tập nhóm"
+  nhom: "Nhóm 3"
+  link_web: ""                 # dán link https://<tên>.streamlit.app sau khi deploy, rồi chạy lại tao_tai_lieu.py
+  thanh_vien:                  # [họ tên, mã số học viên]
+    - ["Trịnh Tuyết Nhi", "C25614090"]
+    - ["Nguyễn Đắc Ngọc Hoan", "C25614087"]
+    - ["Nguyễn Thị Điệp", "C25614086"]
+    - ["Trần Tất Anh", "C25614077"]
+    - ["Trần Thị Tuyết Nhi", "C25614091"]
+  # TRIẾT LÝ ĐẦU TƯ: một nguồn duy nhất cho web, PPT, Word (chỉ là lời văn, không ảnh hưởng kết quả tính)
+  triet_ly:
+    ten: "Đầu tư giá trị – chất lượng dài hạn, có kỷ luật định lượng"
+    cau_ngan: "Chỉ nắm giữ doanh nghiệp có tài chính lành mạnh và giao dịch được, phân bổ vốn để mỗi đơn vị rủi ro mang lại nhiều lợi suất nhất, chỉ giải ngân khi thị trường chung không trong xu hướng giảm, và chỉ tin những gì đã qua kiểm thử trên dữ liệu mới."
+    nguyen_tac:              # [tên ngắn, app làm gì, cơ sở lý thuyết]
+      - ["Doanh nghiệp tốt trước, giá sau", "Lọc F-Score (9 tín hiệu BCTC) và 4 tiêu chí Buffett định lượng (ROE, nợ, biên lợi nhuận, dòng tiền); loại doanh nghiệp nợ cao.", "Piotroski (2000); Hagstrom (2013)"]
+      - ["Chỉ mua thứ bán được", "Thanh khoản (giá trị giao dịch bình quân 60 phiên) là điều kiện BẮT BUỘC; người dùng tự nhập ngưỡng.", "Chi phí giao dịch và trượt giá (Chan, 2009)"]
+      - ["Đa dạng hoá theo rủi ro, không theo cảm tính", "Tối ưu Markowitz với lợi suất kỳ vọng thu hẹp về CAPM, ma trận hiệp phương sai Ledoit-Wolf, sàn/trần tỷ trọng.", "Markowitz (1952); Sharpe (1964); Michaud (1989); Ledoit & Wolf (2004)"]
+      - ["Tôn trọng xu hướng thị trường chung", "Công tắc M: VN-Index dưới đường trung bình 10 tháng thì robot không đưa ra lệnh Mua mới (vẫn Giữ/Tránh).", "Bước 'vĩ mô / chọn thời điểm' trong quy trình ghép trường phái của bài giảng chương 3"]
+      - ["Kiểm chứng trước khi tin", "Kiểm thử walk-forward không nhìn trước, có phí; tách dữ liệu học và dữ liệu mới; hiệu chỉnh kiểm định bội; công bố cả kết quả xấu.", "Benjamini & Hochberg (1995); Newey & West (1987); DeMiguel, Garlappi & Uppal (2009)"]
+      - ["Hợp với số vốn và khẩu vị", "Người dùng nhập số vốn; chọn mục tiêu 'Rủi ro thấp nhất' (thận trọng) hoặc 'Sharpe cao nhất' (cân bằng); app quy ra số cổ phiếu theo lô 100.", "Sharpe (1966); Markowitz (1952)"]
+    khong_lam: "Không lướt sóng, không dự đoán giá ngắn hạn, không dùng đòn bẩy, không đặt lệnh thật; mô hình dự báo học máy chỉ để tham khảo vì không hơn phương án ngây thơ (Gu, Kelly & Xiu, 2020)."
+    ap_dung_thuc_te: "Một lần mỗi năm vào tháng 5 (sau khi BCTC năm được công bố): mở web, nhập vốn và ngưỡng, xem danh sách lọc, danh mục và số cổ phiếu cần mua; mỗi tháng xem trạng thái công tắc M trước khi giải ngân thêm."
+  dieu_kien_du_lieu: "Dữ liệu lấy từ API công khai của VNDirect, KBS, Vietcap (VCI) – các nguồn mà thư viện vnstock cũng sử dụng – chỉ dùng cho mục đích học tập/cá nhân, không thương mại, không phân phối lại."
+
+du_lieu:
+  bat_dau: "2016-01-01"
+  ket_thuc: ""                 # để trống = đến ngày tải
+  nam_bctc_tu: 2010            # đề yêu cầu từ 2014; lấy từ 2010 để ROE bình quân 5 năm (Buffett) chấm được từ BCTC 2015
+  san_tai: ["HOSE", "HNX", "UPCOM"]   # tải TOÀN BỘ mã của cả 3 sàn (gồm mã đã huỷ niêm yết nếu nguồn có); không đặt trần số mã
+  chi_so: {VNINDEX: "VN-Index", HNXINDEX: "HNX-Index"}
+  nhom_tai_chinh_icb2: ["8300", "8500", "8700"]   # ngân hàng, bảo hiểm, dịch vụ tài chính (chứng khoán) – loại khỏi F-Score/Buffett
+  thoi_gian_cho_giay: 30
+  nghi_giua_lan_goi_giay: 0.35
+  so_lan_thu_lai: 3
+  toi_da_phut_mac_dinh: 7
+  mau_kiem: ["FPT", "HPG", "VCB"]
+  dung_luong_file_toi_da_mb: 19   # mỗi file data/ ≤ 20MB (để tải lên GitHub bằng "Upload files")
+
+dieu_kien_phan_tich:           # nhóm cổ phiếu đủ điều kiện phân tích – NGƯỜI DÙNG nhập tự do trên web
+  san: ["HOSE", "HNX", "UPCOM"]
+  gtgd_toi_thieu: 1000000000   # 1 tỷ đồng/phiên
+  so_phien_binh_quan: 60
+  so_thang_toi_thieu: 36
+  so_nam_bctc_toi_thieu: 5
+  so_ngay_ngung_giao_dich: 30  # không có phiên nào trong 30 ngày gần nhất -> coi như đã ngừng giao dịch (GTGD = 0)
+
+giai_doan:
+  moc_cat: "2020-12-31"        # ≤ mốc = dữ liệu HỌC (cùng khung 2016-2020 của slide); > mốc = DỮ LIỆU MỚI. Ô nhập tự do trên web.
+
+rf:
+  nam: 0.0486
+  nhan: "GIẢ ĐỊNH, tham khảo demo học phần"
+  nguon: "Mức 4,86%/năm dùng trong slide Buổi 6 (MFF4031); nguồn dữ liệu đã dùng không cung cấp chuỗi lợi suất TPCP 10 năm. Đặt ngày 2026-12-19."
+  do_nhay: 0.01                # phép thử ±1 điểm phần trăm
+
+chi_phi_giao_dich_le:          # dùng cho hàm TSSL đơn của một giao dịch
+  phi_mua: 0.0015
+  phi_ban: 0.0015
+  thue_ban: 0.001
+
+chat_luong:
+  nguong_gia_ngay: 0.30
+  nguong_ls_thang: 1.00
+  nguong_ty_le_thang_0: 0.10
+  sai_so_can_doi: 0.01         # 1%
+  sai_so_luu_chuyen: 0.01
+
+co_ban:
+  muc_tin_cay_var: 0.95
+  z_var: 1.645
+  so_phien_kl: [20, 60]
+  cua_so_cuon_thang: 36        # σ, Sharpe, beta, alpha, sụt giảm cuộn trong bảng đặc trưng
+  so_thang_cuon_toi_thieu: 24
+
+ky_thuat:
+  ma_ngan: 20
+  ma_dai: 50
+  rsi: 14
+  roc: [12, 20]
+  bien_dong_cuon: 20
+  ma_khoi_luong: 20
+
+capm:
+  so_thang_toi_thieu: 36
+  cua_so_gan: 60
+  newey_west_tre: 3
+  muc_y_nghia: 0.05
+
+dinh_gia_minh_hoa:              # "Công ty ABC" – số liệu MINH HOẠ tự đặt (đơn vị: tỷ đồng, trừ số cổ phiếu)
+  ebit: 500
+  thue: 0.20
+  khau_hao: 120
+  capex: 180
+  d_von_luu_dong: 40
+  lai_vay: 60
+  vay_rong: 30
+  no_rong: 800
+  so_cp: 0.1                    # tỷ cổ phiếu (= 100 triệu cp) -> tỷ đồng / tỷ cp = đồng/cp
+  g_dau: 0.08
+  so_nam: 5
+  g_dai: 0.04
+  wacc: 0.11
+  rf: 0.0486
+  beta: 1.1
+  phan_bu_thi_truong: 0.07
+  luoi_g: [0.02, 0.03, 0.04, 0.05, 0.06]
+  luoi_r: [0.09, 0.10, 0.11, 0.12, 0.13]
+
+fscore:
+  ty_le_yeu: 0.2222            # ≤ 2/9
+  ty_le_manh: 0.8888           # ≥ 8/9
+  so_tin_hieu_toi_thieu: 5     # chấm được < 5/9 tín hiệu thì không xếp điểm
+  nhom_thap: 0.3333            # kiểm chứng: nhóm thấp ≤ 3/9, cao ≥ 7/9 (quy đổi), còn lại giữa
+  nhom_cao: 0.7777
+  menh_gia: 10000
+  thang_cong_bo: 5             # BCTC năm N dùng từ tháng 5/N+1 (hạn nộp BCTC kiểm toán năm: 90 ngày + độ trễ an toàn)
+
+buffett:
+  roe_tb_toi_thieu: 0.15
+  roe_nam_toi_thieu: 0.10
+  no_tren_tai_san_toi_da: 0.50
+  so_nam: 5
+
+mo_rong:
+  fscore_ty_le_toi_thieu: 0.7142   # ≥ 5/7
+  tang_truong_dt_toi_thieu: 0.15
+
+# ---------------------------------------------------------------- SỔ ĐĂNG KÝ CHỈ SỐ SÀNG LỌC (giao diện sinh tự động)
+# cot: cột trong bảng đặc trưng theo thời điểm; huong: ">=", "<=" hoặc "khoang" ([thấp, cao]);
+# he_so: giá trị nhập trên web × he_so = đơn vị của cột (ví dụ nhập 15 (%) -> 0,15);
+# xep_hang: "cao" = giá trị càng cao điểm càng cao, "thap" = ngược lại, "giua" (beta) = gần tâm khoảng càng tốt.
+# Mặc định giảng viên: Buffett 4 tiêu chí (Hagstrom, 2013) + F-Score không yếu (> 2/9, Piotroski, 2000) + thanh khoản.
+so_dang_ky_chi_so:
+  - {id: thanh_khoan, ten: "Thanh khoản: GTGD bình quân 60 phiên", cot: gtgd_60, huong: ">=", mac_dinh: 1, he_so: 1000000000, don_vi: "tỷ đồng", bat: true, trong_so: 1, xep_hang: cao,
+     cong_thuc: "Trung bình (giá đóng cửa × khối lượng) 60 phiên tới cuối tháng trước", ly_thuyet: "Chi phí giao dịch và trượt giá cao ở mã kém thanh khoản làm mất lợi suất thực hiện (Chan, 2009)"}
+  - {id: fscore, ten: "F-Score quy đổi (trên 9)", cot: fscore_9, huong: ">=", mac_dinh: 3, he_so: 1, don_vi: "/9", bat: true, trong_so: 1, xep_hang: cao,
+     cong_thuc: "Số tín hiệu đạt / số tín hiệu chấm được × 9; BCTC năm N dùng từ 5/N+1", ly_thuyet: "Piotroski (2000): điểm cao tách nhóm thắng khỏi nhóm thua trong cổ phiếu giá trị; ≤ 2/9 là yếu"}
+  - {id: roe_tb5, ten: "ROE bình quân 5 năm", cot: roe_tb5, huong: ">=", mac_dinh: 15, he_so: 0.01, don_vi: "%", bat: true, trong_so: 1, xep_hang: cao,
+     cong_thuc: "Trung bình 5 năm liền LNST công ty mẹ / vốn chủ công ty mẹ bình quân", ly_thuyet: "Hagstrom (2013): Buffett tìm doanh nghiệp có ROE cao bền vững"}
+  - {id: roe_min5, ten: "ROE năm thấp nhất (5 năm)", cot: roe_min5, huong: ">=", mac_dinh: 10, he_so: 0.01, don_vi: "%", bat: true, trong_so: 1, xep_hang: cao,
+     cong_thuc: "Giá trị nhỏ nhất của ROE trong 5 năm liền", ly_thuyet: "Hagstrom (2013): không năm nào sinh lời kém"}
+  - {id: no_ts, ten: "Nợ phải trả / tổng tài sản", cot: no_tren_ts, huong: "<=", mac_dinh: 50, he_so: 0.01, don_vi: "%", bat: true, trong_so: 1, xep_hang: thap,
+     cong_thuc: "Nợ phải trả / tổng tài sản cuối năm", ly_thuyet: "Hagstrom (2013): ưu tiên doanh nghiệp ít dùng nợ"}
+  - {id: sigma_roa, ten: "Độ ổn định lợi nhuận: phân vị σROA", cot: sigma_roa_phan_vi, huong: "<=", mac_dinh: 50, he_so: 0.01, don_vi: "phân vị %", bat: true, trong_so: 1, xep_hang: thap,
+     cong_thuc: "Hạng phân vị của độ lệch chuẩn ROA 5 năm trong cùng năm (50 = trung vị)", ly_thuyet: "Hagstrom (2013): lợi nhuận ổn định, dễ dự đoán"}
+  - {id: tang_truong_dt, ten: "Tăng trưởng doanh thu năm", cot: tang_truong_dt, huong: ">=", mac_dinh: 15, he_so: 0.01, don_vi: "%", bat: false, trong_so: 1, xep_hang: cao,
+     cong_thuc: "Doanh thu thuần năm N / năm N−1 − 1", ly_thuyet: "Chiến lược Mở rộng: chất lượng (Piotroski, 2000) kết hợp tăng trưởng"}
+  - {id: beta, ten: "Beta 36 tháng trong khoảng", cot: beta_36, huong: "khoang", mac_dinh: [0, 1.3], he_so: 1, don_vi: "", bat: false, trong_so: 1, xep_hang: thap,
+     cong_thuc: "cov(Ri, Rm) / var(Rm), 36 tháng tới cuối tháng trước, Rm = VN-Index", ly_thuyet: "Sharpe (1964): beta đo rủi ro hệ thống không đa dạng hoá được"}
+  - {id: alpha, ten: "Alpha năm hoá 36 tháng", cot: alpha_nam_36, huong: ">=", mac_dinh: 0, he_so: 0.01, don_vi: "%", bat: false, trong_so: 1, xep_hang: cao,
+     cong_thuc: "[(R̄i − Rf) − β(R̄m − Rf)] × 12", ly_thuyet: "Sharpe (1964); alpha quá khứ thường không bền, xem kiểm định BH (Benjamini & Hochberg, 1995)"}
+  - {id: sharpe, ten: "Sharpe 36 tháng", cot: sharpe_36, huong: ">=", mac_dinh: 0, he_so: 1, don_vi: "", bat: false, trong_so: 1, xep_hang: cao,
+     cong_thuc: "(R̄ − Rf) / σ × √12", ly_thuyet: "Sharpe (1966): lợi suất vượt trội trên một đơn vị rủi ro"}
+  - {id: sigma_nam, ten: "Độ lệch chuẩn năm hoá 36 tháng", cot: sigma_nam_36, huong: "<=", mac_dinh: 60, he_so: 0.01, don_vi: "%", bat: false, trong_so: 1, xep_hang: thap,
+     cong_thuc: "σ lợi suất tháng × √12", ly_thuyet: "Markowitz (1952): rủi ro đo bằng độ lệch chuẩn"}
+  - {id: sut_giam, ten: "Sụt giảm lớn nhất 36 tháng", cot: sut_giam_36, huong: ">=", mac_dinh: -50, he_so: 0.01, don_vi: "%", bat: false, trong_so: 1, xep_hang: cao,
+     cong_thuc: "min(giá trị / đỉnh trước đó − 1) trong 36 tháng", ly_thuyet: "Đo mức lỗ tệ nhất nhà đầu tư dài hạn phải chịu (Chan, 2009)"}
+  - {id: dong_luong, ten: "Động lượng 12-1 tháng", cot: dong_luong_12_1, huong: ">=", mac_dinh: 0, he_so: 0.01, don_vi: "%", bat: false, trong_so: 1, xep_hang: cao,
+     cong_thuc: "Lợi suất kép tháng t−12 … t−2 (bỏ tháng gần nhất)", ly_thuyet: "Jegadeesh & Titman (1993): mã thắng 3–12 tháng qua tiếp tục thắng"}
+  - {id: tren_ma50, ten: "Giá > MA50 (1 = có)", cot: gia_tren_ma50, huong: ">=", mac_dinh: 1, he_so: 1, don_vi: "", bat: false, trong_so: 1, xep_hang: cao,
+     cong_thuc: "Giá đóng cửa phiên cuối tháng trước > trung bình 50 phiên", ly_thuyet: "Phân tích kỹ thuật (phụ): xu hướng trung hạn tăng"}
+  - {id: rsi, ten: "RSI 14 phiên", cot: rsi14, huong: "<=", mac_dinh: 70, he_so: 1, don_vi: "", bat: false, trong_so: 1, xep_hang: thap,
+     cong_thuc: "100 − 100/(1 + TB tăng/TB giảm), trung bình Wilder 14 phiên", ly_thuyet: "Phân tích kỹ thuật (phụ): > 70 là vùng quá mua"}
+
+chien_luoc_mau:                # các bộ lọc cố định (chốt TRƯỚC khi có kết quả) để kiểm thử/so sánh; giá trị theo đơn vị nhập trên web
+  "Buffett": {thanh_khoan: 1, roe_tb5: 15, roe_min5: 10, no_ts: 50, sigma_roa: 50}
+  "F-Score cao": {thanh_khoan: 1, fscore: 8}
+  "Mở rộng": {thanh_khoan: 1, fscore: 6.4286, tang_truong_dt: 15, sigma_roa: 50}    # F-Score ≥ 5/7 quy đổi = 6,43/9
+
+danh_muc:
+  so_ma: 10                    # N mã đứng đầu (nhập tự do)
+  san: 0.05
+  tran: 0.40
+  tran_nganh: null             # tuỳ chọn trần theo ngành cấp 1 (ví dụ 0.5); null = không dùng
+  cua_so_thang: 60
+  so_thang_uoc_luong_toi_thieu: 24
+  che_do_mu: "thu_hep"         # mau | capm | thu_hep
+  lambda_thu_hep: 0.5          # μ = λ·mẫu + (1−λ)·CAPM
+  che_do_sigma: "ledoit_wolf"  # mau | ledoit_wolf
+  muc_tieu: "Sharpe cao nhất"  # Chia đều | Rủi ro thấp nhất | Sharpe cao nhất
+  so_diem_xuat_phat: 5
+  so_diem_duong_bien: 30
+  so_lan_bootstrap: 200
+  seed: 42
+  von_dau_tu: 1000000000       # GIẢ ĐỊNH 1 tỷ đồng, người dùng tự đổi
+  lo: 100
+
+kiem_thu:
+  thang_tai_can_bang: 5
+  phi: 0.003                   # 0,3% trên phần danh mục thay đổi (phí + thuế + trượt giá)
+  phi_do_nhay: [0.001, 0.005]  # các phép thử độ nhạy DUY NHẤT được phép
+  thang_bat_dau: "2018-05"     # dữ liệu giá từ 2016: lần tái cân bằng đầu tiên cần ≥ 24 tháng lợi suất
+  so_thang_toi_thieu: 24       # điều kiện số tháng lợi suất trong kiểm thử (dữ liệu bắt đầu 2016 nên không đòi 36)
+
+du_bao:
+  khoang_cach_thang: 1
+  winsor: [0.01, 0.99]
+  do_sau_chinh: 4
+  cac_do_sau: [1, 2, 3, 4, 6, 8, 12]   # cố định trước, chạy một lần
+  so_cay: 200
+  la_toi_thieu: 50
+  random_state: 42
+  so_qs_train_toi_da: 150000   # quá số này thì lấy mẫu ngẫu nhiên (seed cố định) quan sát huấn luyện
+
+khuyen_nghi:
+  fscore_mua_ty_le: 0.7777     # ≥ 7/9
+  fscore_tranh_ty_le: 0.2222   # ≤ 2/9
+  beta_toi_da: 1.3
+  rsi_tran: 70
+  ma_thang_cong_tac: 10
+  so_dk_toi_thieu_mua: 3

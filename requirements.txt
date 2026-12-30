@@ -9,3 +9,7 @@ requests
 streamlit
 plotly
 openpyxl
+pytest
+nbformat
+nbclient
+ipykernel

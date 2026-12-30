@@ -128,6 +128,24 @@ def loi_suat_don(gct: pd.DataFrame) -> pd.DataFrame:
     return gct / gct.shift(1) - 1
 
 
+def ma_ngung_giao_dich(gia: pd.DataFrame, gct: pd.DataFrame) -> pd.Series:
+    """Tháng cuối cùng có giao dịch của các mã KHÔNG còn phiên nào sau đó cho tới ngày cuối của dữ liệu (index = mã)."""
+    cuoi = gia[gia["volume"].fillna(0) > 0].groupby("ma")["ngay"].max().dt.to_period("M")
+    return cuoi[(cuoi < gct.index.max()) & cuoi.index.isin(gct.columns)]
+
+
+def loi_suat_nam_giu(gct: pd.DataFrame, ngung: pd.Series, ty_le_mat: float) -> pd.DataFrame:
+    """Lợi suất tháng của người ĐANG NẮM GIỮ. Khác loi_suat_don ở hai chỗ: tháng không có giao dịch tính theo giá khớp gần nhất
+    (lợi suất dồn vào tháng giao dịch lại); mã ngừng hẳn thì tháng kế tiếp ghi −ty_le_mat (GIẢ ĐỊNH), các tháng sau để trống."""
+    g = gct.ffill()
+    ls = g / g.shift(1) - 1
+    for m, t in ngung.items():
+        ls.loc[ls.index > t, m] = np.nan
+        if t + 1 in ls.index:
+            ls.loc[t + 1, m] = -ty_le_mat
+    return ls
+
+
 def loi_suat_log(gct: pd.DataFrame) -> pd.DataFrame:
     """Lợi suất log tháng = ln(P_t / P_{t-1})."""
     return np.log(gct / gct.shift(1))

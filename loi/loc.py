@@ -22,7 +22,7 @@ def so_dang_ky(ch: dict) -> list[dict]:
 
 
 def cau_hinh_mac_dinh(ch: dict) -> dict:
-    """Cấu hình "mặc định giảng viên" từ cau_hinh.yaml."""
+    """Cấu hình lọc mặc định từ cau_hinh.yaml."""
     dk = ch["dieu_kien_phan_tich"]
     return {"dieu_kien": {"san": list(dk["san"]), "gtgd_toi_thieu": float(dk["gtgd_toi_thieu"]),
                           "so_thang_toi_thieu": int(dk["so_thang_toi_thieu"])},

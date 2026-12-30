@@ -1,11 +1,20 @@
 """Kho kiến thức cố định cho chatbot: từ khoá ý định, từ thường dễ nhầm với mã, biệt danh công ty, thuật ngữ, phương pháp.
 
 Văn bản ở đây chỉ là khung giải thích; mọi CON SỐ trong câu trả lời do hoi_dap.py lấy từ ket_qua/ và data/.
-Chỉ trích dẫn tài liệu trong danh sách được phép (xem CLAUDE.md).
+Chỉ trích dẫn tài liệu có trong danh mục nguồn ở cau_hinh.yaml (du_an.can_cu).
+Các bảng căn cứ (ngưỡng, mốc thời gian) đọc từ cau_hinh.yaml (du_an.can_cu) để web, PPT, Word và báo cáo dùng chung.
 """
+import re
+
+import pandas as pd
 
 # Ý định -> từ khoá (đã bỏ dấu, chữ thường). Thứ tự không quan trọng: một đoạn câu có thể mang nhiều ý định.
 Y_DINH = {
+    "ngan_han": ["luot song", "luot t", "lai nhanh", "loi nhanh", "kiem loi nhanh", "an nhanh", "trong tuan", "tuan nay", "tuan toi", "tuan sau",
+                 "hom nay mua", "mua hom nay", "ngay mai", "phien toi", "phien mai", "trong ngay", "vai ngay", "may ngay toi", "dau co",
+                 "gap doi tai khoan", "x2 tai khoan", "nhan doi", "bat day", "phim hang", "phai sinh", "don bay", "vay margin", "dung margin", "full margin"],
+    "khong_lien_quan": ["chuyen cuoi", "ke chuyen", "thoi tiet", "bai hat", "lam tho", "bai tho", "nau an", "mon an", "bong da", "ty so", "xem phim",
+                        "tinh yeu", "tu vi", "xo so", "bitcoin", "tien ao", "tien so", "crypto", "forex", "gia vang", "bat dong san nao", "viet code"],
     "so_sanh": ["so sanh", " so voi ", " vs ", "khac nhau", "hon kem", "voi nhau"],
     "giai_thich_ty_trong": ["vi sao ty trong", "tai sao ty trong", "giai thich ty trong", "ty trong cao", "ty trong lon",
                             "duoc nhieu ty trong", "vi sao chiem", "tai sao chiem", "giai thich danh muc"],
@@ -84,7 +93,7 @@ THUAT_NGU = {
     "sut giam": ("Sụt giảm lớn nhất (max drawdown)", "Mức giảm sâu nhất từ đỉnh tới đáy của giá trị tích luỹ: mức lỗ tệ nhất người mua ở đỉnh phải chịu."),
     "f-score": ("F-Score Piotroski", "9 tín hiệu nhị phân về khả năng sinh lời, đòn bẩy/thanh khoản, hiệu quả hoạt động; điểm cao = BCTC cải thiện "
                                      "(Piotroski, 2000). Ở đây quy đổi theo số tín hiệu chấm được."),
-    "roe": ("ROE", "LNST công ty mẹ / vốn chủ công ty mẹ bình quân. Buffett tìm ROE bình quân 5 năm ≥ 15% (Hagstrom, 2013)."),
+    "roe": ("ROE", "LNST công ty mẹ / vốn chủ công ty mẹ bình quân. Buffett tìm ROE cao bền vững (Hagstrom, 2013); mặc định của ứng dụng là ROE bình quân 5 năm ≥ 15%."),
     "roa": ("ROA", "LNST / tổng tài sản đầu năm (theo Piotroski, 2000)."),
     "ledoit": ("Ledoit-Wolf", "Ước lượng ma trận hiệp phương sai bằng cách co ma trận mẫu về một mục tiêu có cấu trúc, giảm nhiễu khi số mã lớn so "
                               "với số tháng (Ledoit & Wolf, 2004)."),
@@ -177,12 +186,12 @@ BAY_BUOC = [
     {"ten": "Kiểm thử: dữ liệu học → dữ liệu mới", "tab": 5,
      "vi_sao": "Một quy trình chỉ đáng tin khi chạy được trên dữ liệu nó chưa từng thấy, có tính phí và không nhìn trước.", "nguyen_tac": 5,
      "dau_vao": "Bảng đặc trưng theo thời điểm từng tháng; lợi suất tháng.",
-     "cach_lam": "Walk-forward: tháng {thang_tcb} hằng năm lọc → chọn N mã → ước lượng trên dữ liệu tới tháng trước → tối ưu → giữ 12 tháng; "
+     "cach_lam": "Walk-forward: tháng {thang_tcb} hằng năm lọc → chọn N mã → ước lượng trên dữ liệu tới tháng trước → tối ưu → giữ 12 tháng; công tắc M tắt thì chưa mua mới; "
                  "báo cáo riêng pha học (≤ {moc}) và dữ liệu mới.",
      "cong_thuc": "Lợi suất ròng = (1 − phí × vòng quay)(1 + Σ w_i r_i) − 1; suy giảm ngoài mẫu = Sharpe kỳ vọng − Sharpe thực hiện.",
      "tham_so": "Phí {phi:.1%} (độ nhạy 0,1% và 0,5%); bắt đầu {bat_dau}.",
      "ly_thuyet": "Michaud (1989); DeMiguel, Garlappi & Uppal (2009); kiểm định t Newey & West (1987).",
-     "gioi_han": "Ít kỳ tái cân bằng nên sai số lớn; mã ngừng giao dịch tính lợi suất 0."},
+     "gioi_han": "Mới có 9 lần chọn mã nên sai số lớn; kết quả rất nhạy với tháng chọn mã và số mã (xem bảng độ nhạy ở trang 5)."},
     {"ten": "Khuyến nghị & lệnh mua theo lô", "tab": 6,
      "vi_sao": "Biến kết quả thành hành động cụ thể: Mua/Giữ/Tránh có lý do từng điều kiện, công tắc M chặn giải ngân khi thị trường giảm, quy ra số cổ phiếu theo vốn.", "nguyen_tac": 4,
      "dau_vao": "Bảng đặc trưng tháng hiện tại; VN-Index tháng; tỷ trọng danh mục; giá đóng cửa gần nhất.",
@@ -218,9 +227,11 @@ GIOI_HAN = [
     "CAPM một nhân tố bỏ qua quy mô, giá trị (Fama & French, 1993).",
     "Buffett định lượng thiếu con hào kinh tế và chất lượng ban lãnh đạo (Hagstrom, 2013).",
     "Số cổ phiếu xấp xỉ bằng vốn góp/10.000 nên tín hiệu 'không phát hành thêm' của F-Score là XẤP XỈ.",
-    "Rf 4,86%/năm là GIẢ ĐỊNH (mức slide Buổi 6) vì nguồn không có chuỗi TPCP 10 năm; có phép thử ±1 điểm.",
+    "Rf 4,86%/năm là GIẢ ĐỊNH cố định, bằng bình quân lợi suất TPCP 10 năm 2016–2020 trong tệp dữ liệu học phần; có phép thử ±1 điểm.",
     "Mã huỷ niêm yết mà nguồn không còn giá vẫn thiếu (thiên lệch sống sót chưa xử lý hết).",
     "Phí 0,3% là giả định; mã thanh khoản thấp có trượt giá lớn hơn.",
+    "Kết quả kiểm thử rất nhạy với tháng chọn lại mã: chọn vào tháng 5 cho mức cao nhất trong 12 tháng đã thử.",
+    "Báo cáo tài chính chỉ cập nhật mỗi năm một lần, nên bộ lọc chậm nhận ra doanh nghiệp xấu đi giữa năm (ví dụ PNJ năm 2026).",
 ]
 
 CAU_MAU = [
@@ -233,3 +244,57 @@ CAU_MAU = [
     "Vì sao dùng Ledoit-Wolf và thu hẹp lợi suất kỳ vọng?",
     "Khuyến nghị cho VNM và lý do",
 ]
+
+
+# ------------------------------------------------------------------ căn cứ học thuật (đọc từ cau_hinh.yaml du_an.can_cu)
+def _so_vn(x: float, le: int = 0) -> str:
+    """Số kiểu Việt: dấu chấm ngăn nghìn, dấu phẩy thập phân."""
+    return f"{x:,.{le}f}".replace(",", "_").replace(".", ",").replace("_", ".")
+
+
+def _pt(x: float, le: int = 1) -> str:
+    """Tỷ lệ → phần trăm kiểu Việt (bỏ ',0' thừa)."""
+    s = _so_vn(x * 100, le)
+    return (s[:-2] if s.endswith(",0") else s) + "%"
+
+
+def gia_tri_nguong(ch: dict, khoa: str) -> str:
+    """Giá trị mặc định ĐANG DÙNG của một ngưỡng, đọc thẳng từ cấu hình (không gõ tay)."""
+    reg = {c["id"]: c for c in ch["so_dang_ky_chi_so"]}
+    dk, dm, kt, kn = ch["dieu_kien_phan_tich"], ch["danh_muc"], ch["kiem_thu"], ch["khuyen_nghi"]
+    cq = ch["chat_luong"]
+    gt = {
+        "roe_tb5": f"≥ {reg['roe_tb5']['mac_dinh']:g}%", "roe_min5": f"≥ {reg['roe_min5']['mac_dinh']:g}%",
+        "no_ts": f"≤ {reg['no_ts']['mac_dinh']:g}%", "sigma_roa": f"≤ phân vị {reg['sigma_roa']['mac_dinh']:g} (trung vị)",
+        "fscore": f"≥ {reg['fscore']['mac_dinh']:g}/9", "fscore_mua": f"≥ {round(kn['fscore_mua_ty_le'] * 9):g}/9",
+        "cong_tac_m": f"VN-Index > trung bình {kn['ma_thang_cong_tac']} tháng", "san_tran": f"{_pt(dm['san'], 0)} / {_pt(dm['tran'], 0)}",
+        "cua_so": f"{dm['cua_so_thang']} tháng", "so_ma": f"N = {dm['so_ma']}", "phi": _pt(kt["phi"]),
+        "rf": f"{_pt(ch['rf']['nam'], 2)}/năm", "thang_cong_bo": f"BCTC năm N dùng từ tháng {ch['fscore']['thang_cong_bo']}/N+1",
+        "rsi": f"< {kn['rsi_tran']:g}, 14 phiên", "t": "|t| > 2", "ty_le_mat": f"−{_pt(kt['ty_le_mat_khi_huy'], 0)}",
+        "thanh_khoan": f"≥ {_so_vn(dk['gtgd_toi_thieu'] / 1e9, 1).rstrip('0').rstrip(',')} tỷ đồng/phiên, bình quân {dk['so_phien_binh_quan']} phiên",
+        "lambda": _so_vn(dm["lambda_thu_hep"], 1), "so_thang": f"{dk['so_thang_toi_thieu']} (lọc) / {kt['so_thang_toi_thieu']} (kiểm thử)",
+        "beta": f"≤ {_so_vn(kn['beta_toi_da'], 1)}", "robot": f"≥ {kn['so_dk_toi_thieu_mua']}/4; MA50",
+        "loi_du_lieu": f"±{_pt(cq['nguong_gia_ngay'], 0)}/ngày; ±{_pt(cq['nguong_ls_thang'], 0)}/tháng; >{_pt(cq['nguong_ty_le_thang_0'], 0)} tháng lợi suất 0",
+    }
+    return gt.get(khoa, "")
+
+
+def bang_can_cu_nguong(ch: dict) -> pd.DataFrame:
+    """Bảng ngưỡng – giá trị đang dùng – loại (A nghiên cứu/quy định, B ví dụ thực hành của học phần, C nhóm tự chọn) – căn cứ."""
+    return pd.DataFrame([[ten, gia_tri_nguong(ch, k), loai, cc] for ten, k, loai, cc in ch["du_an"]["can_cu"]["nguong"]],
+                        columns=["Ngưỡng", "Giá trị mặc định", "Loại", "Căn cứ"])
+
+
+def bang_moc_thoi_gian(ch: dict) -> pd.DataFrame:
+    """Các mốc thời gian, lý do và căn cứ."""
+    return pd.DataFrame(ch["du_an"]["can_cu"]["moc_thoi_gian"], columns=["Mốc", "Lý do", "Căn cứ"])
+
+
+def bang_do_nhay_gon(dn: pd.DataFrame) -> pd.DataFrame:
+    """Rút gọn ket_qua/do_nhay_nguong.csv: mỗi nhóm tham số một dòng (biến thể, CAGR dữ liệu mới, t Newey-West)."""
+    rows = []
+    for nhom, g in dn.groupby("nhom", sort=False):
+        bt = [re.sub(r"(\d)\.(\d)", r"\1,\2", b) for b in g["bien_the"]]       # dấu thập phân kiểu Việt Nam
+        rows.append([nhom, " / ".join(bt),
+                     " / ".join(_pt(v) for v in g["cagr_moi"]), " / ".join(_so_vn(v, 2) for v in g["t_moi"])])
+    return pd.DataFrame(rows, columns=["Tham số đổi (một tham số mỗi lần)", "Giá trị thử", "CAGR dữ liệu mới", "t Newey-West"])

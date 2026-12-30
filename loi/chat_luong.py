@@ -38,6 +38,25 @@ def kt_gia_khong_hop_le(gia: pd.DataFrame):
                  "Chặn mã", "Mã bị loại khỏi phân tích"), set(sai["ma"])
 
 
+def thang_lo_loi(gia: pd.DataFrame, ls: pd.DataFrame, nguong_thang: float, nhay_gia: pd.DataFrame) -> dict[str, pd.Period]:
+    """Tháng ĐẦU TIÊN mỗi mã lộ lỗi nặng về giá: dòng lặp, giá <= 0 hoặc khối lượng âm, lợi suất tháng vượt ngưỡng kèm phiên nhảy giá.
+    Kiểm thử tại tháng t chỉ được chặn mã đã lộ lỗi tới hết t−1 (xem chan_toi), nên không nhìn trước."""
+    sai = gia[(gia[["open", "high", "low", "close"]] <= 0).any(axis=1) | (gia["volume"] < 0) | gia.duplicated(["ma", "ngay"], keep=False)]
+    su_kien = [(m, _thang(t)) for m, t in zip(sai["ma"], sai["ngay"])]
+    s = ls.stack().dropna()
+    co_nhay = {(m, _thang(t)) for m, t in zip(nhay_gia["ma"], nhay_gia["ngay"])}
+    su_kien += [(m, _thang(t)) for t, m in s[s.abs() > nguong_thang].index if (m, _thang(t)) in co_nhay]
+    dau: dict[str, pd.Period] = {}
+    for m, t in su_kien:
+        dau[m] = min(t, dau.get(m, t))
+    return dau
+
+
+def chan_toi(chan, t: pd.Period) -> set:
+    """Tập mã bị chặn khi đứng ở đầu tháng t. chan: {mã: tháng lộ lỗi} (theo thời điểm) hoặc một tập cố định."""
+    return {m for m, x in chan.items() if x <= t - 1} if isinstance(chan, dict) else set(chan)
+
+
 def kt_nhay_gia(gia: pd.DataFrame, nguong: float):
     """Giá đóng cửa ngày thay đổi vượt ±nguong (nghi chưa điều chỉnh chia tách/thưởng)."""
     g = gia.sort_values(["ma", "ngay"])
@@ -139,7 +158,7 @@ def kt_du_nam(ct: pd.DataFrame, so_nam: int, nam_tu: int):
 
 
 def kt_bien_gop_trung(cs: pd.DataFrame, so_ma_toi_thieu: int = 5):
-    """Biên lợi nhuận gộp trùng MỘT giá trị cho mọi mã trong một năm (lỗi cột như slide Buổi 7)."""
+    """Biên lợi nhuận gộp trùng MỘT giá trị cho mọi mã trong một năm (dấu hiệu lỗi cột)."""
     loi = []
     for nam, g in cs.dropna(subset=["bien_gop"]).groupby("nam"):
         if len(g) >= so_ma_toi_thieu and g["bien_gop"].round(8).nunique() == 1:

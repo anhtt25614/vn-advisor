@@ -1,4 +1,4 @@
-"""WEB VN-ADVISOR (Streamlit), 8 tab theo DE_BAI.md mục 12.
+"""WEB VN-ADVISOR (Streamlit), 8 trang.
 
 Web chỉ ĐỌC data/ và ket_qua/ (do tai_du_lieu.py và chay_pipeline.py tạo) và gọi CÙNG bộ hàm trong loi/;
 chỉ tính nhẹ: lọc, tối ưu vài chục mã, hồi quy một mã, kiểm thử walk-forward có cache theo mã băm cấu hình.
@@ -26,7 +26,7 @@ NAVY, CAM, DO, XAM, XANH, VANG = "#03296B", "#F05A22", "#C00000", "#8A94A6", "#1
 MAU = [NAVY, CAM, "#2E86AB", XANH, "#7B2D8E", VANG, DO, XAM, "#17BECF", "#8C564B"]
 TRANG = ["0 · Giới thiệu & Phương pháp", "1 · Dữ liệu & Chất lượng", "2 · Tra cứu mã", "3 · Bộ lọc cổ phiếu",
          "4 · Danh mục tối ưu", "5 · Kiểm thử", "6 · Dự báo & Khuyến nghị", "7 · Hỏi đáp"]
-BUOC_TAB = {  # (bước phương pháp, bước quy trình giảng viên)
+BUOC_TAB = {  # (bước phương pháp, khâu trong quy trình đầu tư)
     0: ("Toàn bộ 7 bước", "Toàn bộ quy trình: Phân tích cơ bản → … → Web/robot khuyến nghị"),
     1: ("Bước 1 · Dữ liệu & kiểm tra chất lượng", "Đầu vào của Phân tích cơ bản"),
     2: ("Bước 2 · Phân tích cơ bản & rủi ro từng mã", "Phân tích cơ bản → Phân tích kỹ thuật"),
@@ -164,6 +164,11 @@ def ma_bi_chan() -> set:
     return set(kq_json("tom_tat.json").get("chat_luong", {}).get("ma_bi_chan", []))
 
 
+def thang_bi_chan() -> dict:
+    """{mã: tháng đầu tiên lộ lỗi giá}: kiểm thử tại tháng t chỉ chặn mã đã lộ lỗi trước t."""
+    return {m: pd.Period(t, "M") for m, t in kq_json("tom_tat.json").get("chat_luong", {}).get("thang_bi_chan", {}).items()}
+
+
 def thang_hien_tai() -> pd.Period:
     return max(dac_trung_theo_thang())
 
@@ -179,6 +184,50 @@ def so(x, d: int = 2) -> str:
 
 def ty(x) -> str:
     return "–" if x is None or pd.isna(x) else f"{so(x / 1e9, 2)} tỷ đồng"
+
+
+TEN_COT = {  # tên cột trong tệp kết quả -> nhãn hiển thị
+    "ma": "Mã", "ten": "Tên doanh nghiệp", "san": "Sàn", "nganh_cap1": "Ngành", "nam": "Năm", "thang": "Tháng", "tang": "Tầng", "so_ma": "Số mã",
+    "ghi_chu": "Ghi chú", "buoc": "Bước", "so_dong": "Số dòng", "tep": "Tệp", "nguon": "Nguồn", "nhom": "Nhóm", "kiem_tra": "Phép kiểm tra",
+    "so_kiem": "Số kiểm", "so_loi": "Số lỗi", "muc_do": "Mức độ", "ma_lien_quan": "Mã liên quan", "chi_tiet": "Chi tiết", "quyet_dinh": "Cách xử lý",
+    "anh_huong": "Ảnh hưởng", "chi_tieu": "Chỉ tiêu", "lech_tuong_doi": "Lệch tương đối", "khop": "Khớp", "loai_nguon": "Loại nguồn",
+    "cach_xu_ly": "Cách xử lý", "cagr": "Lợi suất/năm", "cagr_moi": "Lợi suất/năm, dữ liệu mới", "sharpe": "Sharpe", "sharpe_moi": "Sharpe, dữ liệu mới",
+    "sut_giam_moi": "Sụt giảm lớn nhất, dữ liệu mới", "cagr_toan_ky": "Lợi suất/năm, toàn kỳ", "sharpe_toan_ky": "Sharpe, toàn kỳ",
+    "sut_giam_toan_ky": "Sụt giảm lớn nhất, toàn kỳ", "t_moi": "t, dữ liệu mới", "cagr_moi_khong_m": "Lợi suất/năm, dữ liệu mới, không có M",
+    "t_moi_khong_m": "t, không có M", "sharpe_moi_khong_m": "Sharpe, không có M", "sut_giam_moi_khong_m": "Sụt giảm, không có M",
+    "cagr_toan_ky_khong_m": "Lợi suất/năm, toàn kỳ, không có M", "sharpe_toan_ky_khong_m": "Sharpe, toàn kỳ, không có M",
+    "sut_giam_toan_ky_khong_m": "Sụt giảm, toàn kỳ, không có M", "bien_the": "Biến thể", "so_ky_khong_co_ma": "Số kỳ không có mã", "so_ma_tb": "Số mã bình quân",
+    "sut_giam_lon_nhat": "Sụt giảm lớn nhất", "do_lech_nam": "Độ lệch chuẩn/năm", "tong_loi_suat": "Tổng lợi suất", "so_thang": "Số tháng",
+    "chien_luoc": "Chiến lược", "giai_doan": "Giai đoạn", "tu": "Từ", "den": "Đến", "t_nw_vuot_troi": "t Newey-West", "p_nw_vuot_troi": "p Newey-West",
+    "vuot_troi_tb_thang": "Vượt VN-Index bình quân tháng", "alpha_nam": "Alpha/năm", "p_alpha": "p của alpha", "beta": "Beta", "vong_quay_nam": "Vòng quay/năm",
+    "pha": "Giai đoạn", "phi": "Phí", "sai_lech": "Sai lệch", "trang_thai": "Trạng thái", "ty_trong": "Tỷ trọng", "ty_trong_muc_tieu": "Tỷ trọng mục tiêu",
+    "ty_trong_thuc": "Tỷ trọng thực", "ty_trong_tien": "Tỷ trọng tiền", "gia": "Giá (đồng)", "so_cp": "Số cổ phiếu", "gia_tri": "Giá trị (đồng)",
+    "ngay_gia": "Ngày lấy giá", "gtgd_60_ty": "GTGD 60 phiên (tỷ)", "gtgd_60": "GTGD 60 phiên (đồng)", "so_phien_can_mua": "Số phiên cần mua (GIẢ ĐỊNH)",
+    "mu_nam": "Lợi suất kỳ vọng/năm", "sigma_nam": "Độ lệch chuẩn/năm", "dong_gop_rui_ro": "Đóng góp rủi ro", "sharpe_can_bien": "Sharpe cận biên",
+    "tuong_quan_phan_con_lai": "Tương quan với phần còn lại", "rang_buoc_cham": "Ràng buộc chạm", "loi_suat": "Lợi suất kỳ vọng", "do_lech": "Độ lệch chuẩn",
+    "so_ma_hieu_dung": "Số mã hiệu dụng", "ty_so_da_dang_hoa": "Tỷ số đa dạng hoá", "diem_xep_hang": "Điểm xếp hạng", "fscore_9": "F-Score (/9)",
+    "roe_tb5": "ROE bình quân 5 năm", "roe_min5": "ROE năm thấp nhất", "no_tren_ts": "Nợ/tổng tài sản", "sigma_roa_phan_vi": "Phân vị σROA",
+    "khuyen_nghi": "Khuyến nghị", "ly_do": "Lý do", "ly_do_loai": "Lý do bị loại", "so_qs": "Số quan sát", "ls_tb": "Lợi suất bình quân", "ls_trung_vi": "Lợi suất trung vị",
+    "ls_sau": "Lợi suất năm sau", "chenh_cao_thap": "Chênh cao − thấp", "t_welch": "t Welch", "p_welch": "p Welch", "nam_bctc": "Năm BCTC",
+    "nhan": "Con số", "chuoi": "Giá trị", "giao_dich": "Giao dịch", "vong_quay": "Vòng quay", "cong_tac_m": "Công tắc M", "chi_phi": "Chi phí",
+    "so_tin_hieu": "Số tín hiệu", "diem": "Điểm", "sigma_roa": "σROA", "sigma_roa_trung_vi_nam": "Trung vị σROA trong năm", "so_tieu_chi_dat": "Số tiêu chí đạt"}
+
+
+COT_PHAN_TRAM = {"roe_tb5", "roe_min5", "no_tren_ts", "ls_tb", "ls_trung_vi", "ls_sau", "chenh_cao_thap", "ty_trong", "chenh_dat_khong_dat", "alpha_nam_trung_vi"}
+
+
+def hien_bang(df, **k):
+    """st.dataframe với nhãn cột tiếng Việt, số có dấu phân cách, tỷ lệ hiện phần trăm (không đổi dữ liệu)."""
+    goc = getattr(df, "data", df)
+    nhan = {c: TEN_COT[c] for c in goc.columns if c in TEN_COT}
+    if isinstance(df, pd.DataFrame):
+        for c in goc.select_dtypes("number").columns:
+            if c in COT_PHAN_TRAM:
+                nhan[c] = st.column_config.NumberColumn(TEN_COT.get(c, c), format="percent")
+            elif c != "nam" and goc[c].abs().max() >= 1000:
+                nhan[c] = st.column_config.NumberColumn(TEN_COT.get(c, c), format="localized")
+    nhan.update(k.pop("column_config", {}))
+    return st.dataframe(df, column_config=nhan, **k)
 
 
 def kpi(cot, nhan: str, gia_tri: str, phu: str = "") -> None:
@@ -203,14 +252,14 @@ def de_hieu(txt: str) -> None:
 
 
 def dau_tab(i: int) -> None:
-    """Đầu mỗi trang: thanh 7 bước (bước đang xem tô đậm), tên bước, bước quy trình giảng viên và 'Vì sao làm bước này'."""
+    """Đầu mỗi trang: thanh 7 bước (bước đang xem tô đậm), tên bước, khâu trong quy trình đầu tư và 'Vì sao làm bước này'."""
     pp, gv = BUOC_TAB[i]
     if 0 < i < 7:
         buoc = [k for k, b in enumerate(ktt.BAY_BUOC) if b["tab"] == i]
         o = "".join(f'<div class="tb {"dang" if k in buoc else ("xong" if k < min(buoc) else "")}">{k + 1}. {b["ten"]}</div>'
                     for k, b in enumerate(ktt.BAY_BUOC))
         st.markdown(f'<div class="thanh-buoc">{o}</div>', unsafe_allow_html=True)
-    st.markdown(f'<div class="dau-tab"><b>Bước phương pháp:</b> {pp} &nbsp;·&nbsp; <b>Quy trình giảng viên:</b> {gv}</div>',
+    st.markdown(f'<div class="dau-tab"><b>Bước phương pháp:</b> {pp} &nbsp;·&nbsp; <b>Khâu trong quy trình đầu tư:</b> {gv}</div>',
                 unsafe_allow_html=True)
     if 0 < i < 7:
         tl = cau_hinh()["du_an"]["triet_ly"]["nguyen_tac"]
@@ -379,11 +428,17 @@ def tab_gioi_thieu() -> None:
     if len(hq):
         h = hq.set_index(["pha", "chien_luoc"])
         a, v = h.loc[("Dữ liệu mới (> mốc cắt)", "Cấu hình hiện tại"), "cagr"], h.loc[("Dữ liệu mới (> mốc cắt)", "VN-Index"), "cagr"]
-        kpi(k[2], "CAGR dữ liệu mới: cấu hình mặc định", pct(a), f"VN-Index {pct(v)} → {'THẮNG' if a > v else 'THUA'} (chưa có ý nghĩa thống kê)")
+        kpi(k[2], "Lợi suất/năm trên dữ liệu mới (MÔ PHỎNG)", pct(a), f"VN-Index {pct(v)}; chênh lệch chưa có ý nghĩa thống kê")
     m = tt.get("robot", {}).get("cong_tac_m", {})
     kpi(k[3], "Công tắc thị trường M (nguyên tắc 4)", "BẬT" if m.get("bat") else "TẮT",
         f"VN-Index {so(m.get('vnindex'))} vs MA{ch['khuyen_nghi']['ma_thang_cong_tac']} {so(m.get('ma'))}"
         + ("" if m.get("bat") else " → tạm dừng lệnh Mua mới"))
+    dn = kq("do_nhay_nguong.csv")
+    if len(dn) and len(hq):
+        th = dn[dn["nhom"] == "Tháng chọn lại mã"]["cagr_moi"]
+        st.markdown(f'<div class="ghi-chu-kq"><b>Đọc con số {pct(a)} cho đúng:</b> cùng bộ lọc này, nếu chọn mã vào tháng khác tháng '
+                    f'{ch["kiem_thu"]["thang_tai_can_bang"]} thì lợi suất trên dữ liệu mới chỉ từ {pct(th.min())} đến {pct(th.max())}/năm, và {int((th <= v).sum())}/{len(th)} tháng '
+                    'không hơn VN-Index. Phần vượt tập trung vào các năm 2021, 2022 và 2024. Xem trang 5.</div>', unsafe_allow_html=True)
     fs = tt.get("kiem_chung_fscore", {})
     st.markdown(f'<div class="ghi-chu-kq">Kết quả chưa tốt cũng được công bố: F-Score cao không cho lợi suất năm sau cao hơn F-Score thấp '
                 f'(tương quan hạng {so(fs.get("spearman"), 3) if fs.get("spearman") is not None else "–"}); '
@@ -398,7 +453,9 @@ def tab_gioi_thieu() -> None:
             f"- **LÀM GÌ:** giúp chọn một nhóm cổ phiếu niêm yết Việt Nam để **nắm giữ dài hạn** bằng quy trình kiểm chứng được: "
             f"sàng lọc **toàn bộ {so(tong, 0)} mã** HOSE, HNX, UPCoM (gồm {so(huy, 0)} mã đã huỷ niêm yết) theo chỉ số tài chính và rủi ro → "
             "xây **danh mục tối ưu Markowitz** → **kiểm thử** trên dữ liệu quá khứ rồi dữ liệu mới.\n"
-            "- **KỸ THUẬT DÙNG ĐỂ KHUYẾN NGHỊ:** lọc chất lượng F-Score (Piotroski, 2000) và Buffett định lượng (Hagstrom, 2013); "
+            "- **KỸ THUẬT DÙNG ĐỂ KHUYẾN NGHỊ:** lọc chất lượng F-Score (Piotroski, 2000) và 4 tiêu chí Buffett định lượng "
+            "(ROE bình quân 5 năm, ROE năm thấp nhất, nợ/tổng tài sản, σROA; nguyên tắc Hagstrom, 2013); "
+            "F-Score vừa là ngưỡng chặn vừa góp vào điểm xếp hạng; "
             "rủi ro CAPM (Sharpe, 1964); tối ưu Markowitz (1952) với μ thu hẹp và Σ Ledoit-Wolf (Ledoit & Wolf, 2004); kiểm thử walk-forward; "
             "robot luật cố định 6 điều kiện, trong đó có công tắc thị trường M.\n"
             "- **DÀNH CHO AI:** nhà đầu tư cá nhân dài hạn (giữ từ 1 năm), sinh viên/học viên muốn hiểu quy trình. "
@@ -429,9 +486,27 @@ def tab_gioi_thieu() -> None:
                     "(càng nhỏ càng ổn định; Ledoit & Wolf, 2004). "
                     f"CAPM: {tt['capm']['so_alpha_y_nghia_tho']} mã có alpha p < 5% trước hiệu chỉnh (ngẫu nhiên kỳ vọng "
                     f"{so(tt['capm']['ky_vong_ngau_nhien_5pct'], 0)}), còn {tt['capm']['so_alpha_y_nghia_bh']} sau Benjamini-Hochberg.")
+    # ---- 6. Căn cứ: kế thừa, ngưỡng, mốc thời gian (một nguồn với PPT, Word, báo cáo: cau_hinh.yaml du_an.can_cu)
+    cc = da["can_cu"]
+    tieu_de_muc("6", "Căn cứ: ngưỡng lấy từ đâu, vì sao chọn mốc thời gian",
+                "Loại ngưỡng: A = nghiên cứu/quy định; B = mức dùng trong ví dụ thực hành của học phần; C = nhóm tự chọn, kèm lý do và độ nhạy.")
+    st.markdown(f"**Phạm vi:** {cc['pham_vi']}")
+    with st.expander("Căn cứ của từng ngưỡng mặc định", expanded=False):
+        hien_bang(ktt.bang_can_cu_nguong(ch), width="stretch", hide_index=True)
+        dn = kq("do_nhay_nguong.csv")
+        if len(dn):
+            st.markdown("**Độ nhạy (đổi một tham số mỗi lần, giữ nguyên phần còn lại; chỉ để công bố, không đổi mặc định).** "
+                        "Nguồn: ket_qua/do_nhay_nguong.csv (phan_tich_bo_sung.py).")
+            hien_bang(ktt.bang_do_nhay_gon(dn), width="stretch", hide_index=True)
+    with st.expander("Vì sao chọn các mốc thời gian", expanded=False):
+        hien_bang(ktt.bang_moc_thoi_gian(ch), width="stretch", hide_index=True)
+    with st.expander("Đóng góp và tính mới (nói đúng mức)", expanded=False):
+        st.markdown("\n".join(f"- {x}" for x in cc["dong_gop"]) + f"\n\n**Tính mới:** {cc['tinh_moi']}")
     st.markdown("**Tài liệu tham khảo:** Markowitz (1952); Sharpe (1964, 1966); Fama & French (1993); Jegadeesh & Titman (1993); "
                 "Piotroski (2000); Michaud (1989); Ledoit & Wolf (2004); DeMiguel, Garlappi & Uppal (2009); Benjamini & Hochberg (1995); "
-                "Newey & West (1987); Gu, Kelly & Xiu (2020); Hagstrom (2013); Chan (2009).")
+                "Newey & West (1987); Gu, Kelly & Xiu (2020); Hagstrom (2013); Chan (2009); Faber (2007); Jagannathan & Ma (2003); "
+                "Jorion (1986); Statman (1987); Wilder (1978); Ho, Nguyen, Tran & Vo (2022); Phạm, Hoàng & Lê (2024); "
+                "Shumway (1997); Shumway & Warther (1999); Thông tư 96/2020/TT-BTC.")
 
 
 # ============================================================ TAB 1
@@ -460,25 +535,67 @@ def tab_du_lieu() -> None:
         fig = go.Figure(go.Funnel(y=dc["buoc"], x=dc["so_ma"], marker_color=NAVY, textinfo="value"))
         st.plotly_chart(bo_cuc(fig, 360), width="stretch")
         cach_doc("Mỗi tầng là số mã còn lại sau một bước xử lý (cột so_dong trong bảng là số dòng dữ liệu).")
-        st.dataframe(dc, hide_index=True, width="stretch")
+        hien_bang(dc, hide_index=True, width="stretch")
     st.subheader("Các tầng của nhóm cổ phiếu đủ điều kiện phân tích (ngưỡng mặc định)")
-    st.dataframe(kq("tang_du_dieu_kien.csv"), hide_index=True, width="stretch")
+    hien_bang(kq("tang_du_dieu_kien.csv"), hide_index=True, width="stretch")
     st.caption("Đổi sàn, ngưỡng thanh khoản, số tháng ở tab 3 thì các tầng cập nhật ngay.")
 
+    muc_so_ma_va_nhat_ky(tt)
     st.subheader("Kết quả kiểm tra chất lượng")
     cl = kq("chat_luong.csv")
     if len(cl):
         muc = st.multiselect("Mức độ", sorted(cl["muc_do"].dropna().unique()), default=sorted(cl["muc_do"].dropna().unique()))
-        st.dataframe(cl[cl["muc_do"].isin(muc)], hide_index=True, width="stretch")
+        hien_bang(cl[cl["muc_do"].isin(muc)], hide_index=True, width="stretch")
         tai_bang(cl, "chat_luong", "cl")
     de_hieu("Lỗi nặng (ví dụ giá nhảy bất thường do chưa điều chỉnh, báo cáo không cân đối) thì mã/năm đó bị CHẶN khỏi phân tích, "
             "không tự điền bù. Lỗi nhẹ chỉ gắn cờ cảnh báo.")
     with st.expander("Tệp dữ liệu và mã băm SHA256"):
         f = pd.DataFrame([{"tep": k, **v} for k, v in meta.get("files", {}).items()])
-        st.dataframe(f, hide_index=True, width="stretch")
+        hien_bang(f, hide_index=True, width="stretch")
     loi_ = meta.get("ma_loi_chua_tai_duoc") or {}
     if loi_:
         st.caption(f"Mã chưa tải được ({len(loi_)}): " + ", ".join(list(loi_)[:60]))
+
+
+def muc_so_ma_va_nhat_ky(tt: dict) -> None:
+    """Đối chiếu số mã, tác động của xử lý dữ liệu tới kết quả, nhật ký lần chạy gần nhất."""
+    st.subheader("Vì sao số mã thay đổi qua từng bước")
+    hien_bang(kq("doi_chieu_so_ma.csv").rename(columns={"tang": "Tầng", "so_ma": "Số mã", "ghi_chu": "Ghi chú"}), hide_index=True, width="stretch")
+    st.subheader("Xử lý dữ liệu ảnh hưởng thế nào tới kết quả kiểm thử")
+    x, ng = kq("tac_dong_xu_ly_du_lieu.csv"), kq_json("bo_sung_phan_bien.json").get("ngung_giao_dich", {})
+    if len(x):
+        hien_bang(x[["cach_xu_ly", "cagr_moi", "sharpe_moi", "sut_giam_moi", "cagr_toan_ky"]].style.format(
+            {"cagr_moi": "{:.1%}", "sharpe_moi": "{:.2f}", "sut_giam_moi": "{:.1%}", "cagr_toan_ky": "{:.1%}"}), hide_index=True, width="stretch")
+        st.markdown(f"Tại mỗi lần chọn mã, chỉ những mã đã lộ lỗi trước tháng đó mới bị chặn. Trong dữ liệu có {ng.get('so_ma_ngung_giao_dich', 0)} mã ngừng "
+                    f"giao dịch hẳn; số lần danh mục đang giữ một mã như vậy, hoặc một mã lộ lỗi giá, là **{len(ng.get('su_kien_khi_nam_giu', []))}**. "
+                    "Vì vậy các cách xử lý ở bảng trên cho cùng kết quả với cấu hình mặc định; với cấu hình khác, mức lỗ giả định vẫn được áp dụng.")
+    dc = kq("doi_chieu_bctc.csv")
+    if len(dc):
+        st.subheader("Đối chiếu báo cáo tài chính với số công bố")
+        st.markdown(f"**{int(dc['khop'].sum())}/{len(dc)} con số khớp** (lệch không quá một đơn vị làm tròn của nguồn). PNJ đối chiếu với báo cáo hợp nhất đã kiểm "
+                    "toán; các mã còn lại đối chiếu với số công ty công bố qua báo chí, chưa phải bản kiểm toán.")
+        hien_bang(dc.assign(gia_tri=dc["gia_tri"] / 1e9, gia_tri_cong_bo=dc["gia_tri_cong_bo"] / 1e9).rename(
+            columns={"gia_tri": "dữ liệu đang dùng (tỷ)", "gia_tri_cong_bo": "số công bố (tỷ)"}), hide_index=True, width="stretch",
+            column_config={"duong_dan": st.column_config.LinkColumn("nguồn")})
+    muc_doi_chieu_hoc_phan()
+    with st.expander("Nhật ký lần chạy gần nhất (từng bước, thời gian, lỗi nếu có)"):
+        p = KET_QUA / "nhat_ky_chay.txt"
+        st.code(p.read_text(encoding="utf-8") if p.exists() else "Chưa có nhật ký.", language=None)
+        st.caption("Chạy lại toàn bộ: chay_pipeline.py rồi phan_tich_bo_sung.py. Bước nào lỗi thì nhật ký ghi tên bước và dừng, web vẫn giữ kết quả lần trước.")
+
+
+def muc_doi_chieu_hoc_phan() -> None:
+    """So dữ liệu đang dùng với hai tệp dữ liệu học phần (doi_chieu_hoc_phan.py)."""
+    d, j = kq("doi_chieu_hoc_phan.csv"), kq_json("doi_chieu_hoc_phan.json")
+    if not len(d):
+        return
+    st.subheader("Đối chiếu với dữ liệu học phần")
+    hien_bang(d.rename(columns={"dai_luong": "Đại lượng", "cach_tinh": "Cách tính", "ky": "Kỳ", "so_o": "Số ô so được", "so_khop": "Số ô khớp", "ty_le": "Tỷ lệ khớp"})
+              .style.format({"Tỷ lệ khớp": "{:.1%}"}), hide_index=True, width="stretch")
+    c = j["cagr_hoc"]
+    st.markdown("Khớp nghĩa là lệch không quá 0,1 điểm phần trăm, hoặc 0,1% với đại lượng tính bằng đồng và số lần. Kiểm riêng tám mã cho thấy lợi suất lệch vì tệp học phần dùng giá chưa "
+                f"điều chỉnh cổ tức, còn ứng dụng dùng giá đã điều chỉnh. Thay lợi suất của tệp học phần vào giai đoạn học thì danh mục đạt {pct(c['hoc_phan'])} mỗi năm "
+                f"thay vì {pct(c['gia_dieu_chinh'])}. Rf bình quân 2016–2020 trong tệp là {pct(j['rf_bq_2016_2020'], 2)}/năm, trùng mức {pct(cau_hinh()['rf']['nam'], 2)} đang dùng.")
 
 
 # ============================================================ TAB 2
@@ -627,7 +744,7 @@ def tab_capm(ma: str, ls: pd.DataFrame, ch: dict) -> None:
             f"thống (không đa dạng hoá được); phần σ riêng {pct(c['sigma_rieng_nam'])} giảm được nhờ nắm nhiều mã. "
             "CAPM chỉ có một nhân tố; Fama & French (1993) bổ sung quy mô và giá trị.")
     st.markdown("**Độ nhạy theo Rf ±1 điểm % (toàn bộ mã):**")
-    st.dataframe(kq("capm_do_nhay_rf.csv"), hide_index=True, width="stretch")
+    hien_bang(kq("capm_do_nhay_rf.csv"), hide_index=True, width="stretch")
 
 
 def tab_ho_so_bctc(ma: str, r: pd.Series, ch: dict) -> None:
@@ -641,13 +758,13 @@ def tab_ho_so_bctc(ma: str, r: pd.Series, ch: dict) -> None:
         return
     hien = x[["nam", "fscore_9", "so_tin_hieu", "diem"] + list(cs.TIN_HIEU)].rename(columns=cs.TIN_HIEU)
     st.markdown("**F-Score Piotroski (2000)** – 1 = đạt, 0 = không đạt, trống = không chấm được (bị loại khỏi mẫu số)")
-    st.dataframe(hien.tail(8), hide_index=True, width="stretch")
+    hien_bang(hien.tail(8), hide_index=True, width="stretch")
     st.caption("Tín hiệu 'không phát hành thêm cổ phiếu' dùng vốn góp/mệnh giá 10.000 đồng: XẤP XỈ. Năm đầu mỗi mã bị bỏ.")
     p = ch["buffett"]
-    st.markdown("**Buffett định lượng (Hagstrom, 2013)**")
+    st.markdown("**Buffett định lượng** (nguyên tắc: Hagstrom, 2013)")
     cot = ["roe_tb5", "roe_min5", "no_tren_ts", "sigma_roa", "sigma_roa_trung_vi_nam"]
     bf = x[["nam"] + cot + ["so_tieu_chi_dat"]].dropna(subset=["roe_tb5"])
-    st.dataframe(bf.tail(6).style.format({c: "{:.1%}" for c in cot}), hide_index=True, width="stretch")
+    hien_bang(bf.tail(6).style.format({c: "{:.1%}" for c in cot}), hide_index=True, width="stretch")
     st.caption(f"Ngưỡng: ROE bình quân 5 năm ≥ {p['roe_tb_toi_thieu']:.0%}; không năm nào ROE < {p['roe_nam_toi_thieu']:.0%}; "
                f"nợ/tổng tài sản ≤ {p['no_tren_tai_san_toi_da']:.0%}; σROA ≤ trung vị năm. Chưa đánh giá con hào kinh tế, quản trị.")
 
@@ -672,7 +789,7 @@ def tab_dinh_gia() -> None:
     kpi(k[2], "FCFE năm 0 (MINH HOẠ)", f"{so(kqd['fcfe_0'])} tỷ", "FCFF − lãi vay(1−t) + vay ròng")
     kpi(k[3], "Giá/cp từ FCFE (MINH HOẠ)", f"{so(kqd['gia_moi_cp_tu_fcfe'], 0)}", f"re = Rf + β·phần bù = {pct(kqd['re'])}")
     st.markdown("**Độ nhạy giá/cp (FCFF) theo g dài hạn và WACC – MINH HOẠ**")
-    st.dataframe(cs.bang_do_nhay_dinh_gia(p).round(0), width="stretch")
+    hien_bang(cs.bang_do_nhay_dinh_gia(p).round(0), width="stretch")
     de_hieu("FCFF chiết khấu bằng WACC ra giá trị DOANH NGHIỆP rồi trừ nợ ròng ra vốn chủ; FCFE chiết khấu bằng chi phí vốn chủ (CAPM) ra "
             "thẳng giá trị CỔ PHIẾU. Hai cách khác nhau vì giả định khác nhau; bảng độ nhạy cho thấy kết quả rất nhạy với g và r.")
 
@@ -727,7 +844,7 @@ def tab_bo_loc() -> None:
             o_chi_so(cc)
     c = st.columns([1.3, 1.6, 1.6, 2.5])
     c[0].number_input("Số mã N", key="so_ma", step=1)
-    c[1].button("↺ Đặt lại mặc định giảng viên", on_click=dat_lai_mac_dinh, width="stretch")
+    c[1].button("↺ Đặt lại mặc định", on_click=dat_lai_mac_dinh, width="stretch")
     cfg = cfg_hien_tai()
     c[2].download_button("⬇️ Tải cấu hình (JSON)", loc.sang_json(cfg).encode("utf-8"), file_name="cau_hinh_loc.json", width="stretch")
     with c[3]:
@@ -760,7 +877,8 @@ def tab_bo_loc() -> None:
     c1, c2 = st.columns(2)
     with c1:
         st.markdown("**Các tầng đủ điều kiện**")
-        st.dataframe(kqloc["tang"], hide_index=True, width="stretch")
+        hien_bang(kqloc["tang"], hide_index=True, width="stretch", column_config={"tang": st.column_config.TextColumn("Tầng", width="medium"),
+                                                                                 "so_ma": st.column_config.NumberColumn("Số mã", width="small", format="localized")})
     with c2:
         ph = kqloc["pheu"]
         fig = go.Figure(go.Funnel(y=ph["buoc"].str.slice(0, 48), x=ph["so_ma_con_lai"], marker_color=CAM, textinfo="value"))
@@ -780,7 +898,7 @@ def tab_bo_loc() -> None:
         x = x[x["nganh_cap1"].isin(ng_l)]
     cot = list(dict.fromkeys(["ma", "ten", "san", "nganh_cap1", "diem_xep_hang"]
                              + [cc["cot"] for cc in loc.so_dang_ky(ch) if cfg["chi_so"][cc["id"]]["bat"]]))
-    st.dataframe(x[cot], hide_index=True, width="stretch")
+    hien_bang(x[cot], hide_index=True, width="stretch")
     tai_bang(x[cot], "ma_dat_bo_loc", "dat", excel=True)
     st.subheader("Phân phối chỉ số và ngưỡng")
     sk = {cc["ten"]: cc for cc in loc.so_dang_ky(ch)}
@@ -816,6 +934,7 @@ def kiem_chung_diem() -> None:
     kpi(k[3], "Đạt Buffett − không đạt", pct(b.get("chenh_dat_khong_dat")), f"p = {so(b.get('p_welch'), 2)}; {b.get('so_nam_dat_hon')}/{b.get('so_nam')} năm")
     nh = kq("kiem_chung_fscore_nhom.csv")
     if len(nh):
+        nh = nh.assign(nhom=nh["nhom"].replace({"1_thap": "Thấp", "2_giua": "Giữa", "3_cao": "Cao"}))
         fig = px.bar(nh[nh["nam"].astype(str) != "Gộp"], x="nam", y="ls_tb", color="nhom", barmode="group",
                      labels={"ls_tb": "Lợi suất bình quân năm sau", "nam": "Năm BCTC", "nhom": "Nhóm F-Score"},
                      color_discrete_sequence=[DO, VANG, XANH])
@@ -825,8 +944,8 @@ def kiem_chung_diem() -> None:
     st.markdown(f"**Kết luận:** F-Score {'PHÂN TÁCH có ý nghĩa thống kê' if phan_tach else 'KHÔNG phân tách nhất quán'} lợi suất năm sau "
                 "trên nhóm cổ phiếu đủ điều kiện (Piotroski, 2000 tìm thấy phân tách ở Mỹ; kết quả ở Việt Nam được trình bày nguyên trạng).")
     with st.expander("Bảng chi tiết theo năm"):
-        st.dataframe(kq("kiem_chung_fscore.csv"), hide_index=True, width="stretch")
-        st.dataframe(kq("kiem_chung_buffett.csv"), hide_index=True, width="stretch")
+        hien_bang(kq("kiem_chung_fscore.csv"), hide_index=True, width="stretch")
+        hien_bang(kq("kiem_chung_buffett.csv"), hide_index=True, width="stretch")
 
 
 # ============================================================ TAB 4
@@ -870,7 +989,7 @@ def tab_danh_muc() -> None:
     w = kqd["ty_trong"][p["muc_tieu"]]
     hs = kqd["hieu_suat"]
     st.caption(f"Cửa sổ ước lượng {kqd['thang_uoc_luong'][0]} → {kqd['thang_uoc_luong'][1]} ({kqd['so_thang_uoc_luong']} tháng); "
-               f"hội tụ: {kqd['hoi_tu']}. Lợi suất/rủi ro dưới đây là ƯỚC LƯỢNG từ quá khứ.")
+               f"bộ tối ưu {'đã hội tụ' if all(x['hoi_tu'] for x in kqd['hoi_tu'].values()) else 'CHƯA hội tụ, nên đổi ràng buộc'}. Lợi suất/rủi ro dưới đây là ƯỚC LƯỢNG từ quá khứ.")
     k = st.columns(5)
     h = hs.loc[p["muc_tieu"]]
     kpi(k[0], "Lợi suất kỳ vọng năm", pct(h["loi_suat"]), p["muc_tieu"])
@@ -881,15 +1000,16 @@ def tab_danh_muc() -> None:
     c1, c2 = st.columns([3, 2])
     with c1:
         st.markdown("**Tỷ trọng ba cách**")
-        st.dataframe(kqd["ty_trong"].style.format("{:.1%}"), width="stretch")
-        st.dataframe(hs.style.format({"loi_suat": "{:.1%}", "do_lech": "{:.1%}", "sharpe": "{:.2f}", "so_ma_hieu_dung": "{:.1f}",
+        hien_bang(kqd["ty_trong"].style.format("{:.1%}"), width="stretch")
+        hien_bang(hs.style.format({"loi_suat": "{:.1%}", "do_lech": "{:.1%}", "sharpe": "{:.2f}", "so_ma_hieu_dung": "{:.1f}",
                                       "ty_so_da_dang_hoa": "{:.2f}"}), width="stretch")
     with c2:
         gmv = pd.Series(dm.gmv_giai_tich(kqd["cov"]), index=w.index)
         tg = pd.Series(dm.tiep_tuyen_giai_tich(kqd["mu"], kqd["cov"], rf), index=w.index)
         st.markdown("**So với nghiệm giải tích KHÔNG ràng buộc**")
-        st.dataframe(pd.DataFrame({"GMV giải tích": gmv, "Tiếp tuyến giải tích": tg}).style.format("{:.1%}"), width="stretch")
+        hien_bang(pd.DataFrame({"GMV giải tích": gmv, "Tiếp tuyến giải tích": tg}).style.format("{:.1%}"), width="stretch")
         st.caption("Nghiệm giải tích cho phép bán khống và không có sàn/trần nên có thể âm hoặc rất lớn: đó là lý do cần ràng buộc.")
+    canh_bao_tung_ma(w, p, ch)
     gt = dm.giai_thich(w, kqd, rf, p["san"], p["tran"])
     st.subheader("Vì sao có các tỷ trọng này")
     lon = gt["ty_trong"].idxmax()
@@ -900,7 +1020,7 @@ def tab_danh_muc() -> None:
                 f"{pct(r['dong_gop_rui_ro'])}.\n- Ràng buộc đang CHẠM: "
                 + (", ".join(f"{m} chạm {v}" for m, v in cham["rang_buoc_cham"].items()) or "không có") +
                 ".\n- Sharpe cận biên ≈ 0 ở nghiệm tối ưu nếu không chạm ràng buộc; dương = muốn thêm nhưng bị trần chặn (Markowitz, 1952).")
-    st.dataframe(gt.style.format({"ty_trong": "{:.1%}", "mu_nam": "{:.1%}", "sigma_nam": "{:.1%}", "beta": "{:.2f}", "dong_gop_rui_ro": "{:.1%}",
+    hien_bang(gt.style.format({"ty_trong": "{:.1%}", "mu_nam": "{:.1%}", "sigma_nam": "{:.1%}", "beta": "{:.2f}", "dong_gop_rui_ro": "{:.1%}",
                                   "sharpe_can_bien": "{:+.3f}", "tuong_quan_phan_con_lai": "{:.2f}"}), width="stretch")
     c1, c2 = st.columns(2)
     with c1:
@@ -951,12 +1071,29 @@ def tab_danh_muc() -> None:
     lenh, tien = dm.quy_doi_lo(w, gc["close"].reindex(w.index), p["von_dau_tu"], p["lo"])
     lenh = lenh.reset_index(names="ma")
     lenh["ngay_gia"] = gc["ngay"].reindex(lenh["ma"]).dt.strftime("%d/%m/%Y").values
-    st.dataframe(lenh.style.format({"ty_trong_muc_tieu": "{:.1%}", "gia": "{:,.0f}", "so_cp": "{:,.0f}", "gia_tri": "{:,.0f}",
+    nay = dac_trung_theo_thang()[thang_hien_tai()].set_index("ma")
+    lenh["gtgd_60_ty"] = (nay["gtgd_60"].reindex(lenh["ma"]) / 1e9).values
+    lenh["so_phien_can_mua"] = np.ceil(lenh["gia_tri"] / (lenh["gtgd_60_ty"] * 1e9 * p["ty_le_khop_moi_phien"]))
+    hien_bang(lenh.style.format({"gtgd_60_ty": "{:.2f}", "so_phien_can_mua": "{:.0f}", "ty_trong_muc_tieu": "{:.1%}", "gia": "{:,.0f}", "so_cp": "{:,.0f}", "gia_tri": "{:,.0f}",
                                     "ty_trong_thuc": "{:.1%}"}), hide_index=True, width="stretch")
-    st.markdown(f"Tiền mặt còn lại: **{so(tien, 0)} đồng** (chưa tính phí). Giá đóng cửa thật phiên gần nhất.")
+    st.markdown(f"Tiền mặt còn lại: **{so(tien, 0)} đồng** (chưa tính phí). Giá đóng cửa thật phiên gần nhất. "
+                f"Số phiên cần mua là GIẢ ĐỊNH mỗi phiên chỉ khớp tối đa {pct(p['ty_le_khop_moi_phien'], 0)} giá trị giao dịch bình quân 60 phiên.")
     tai_bang(lenh.assign(tien_mat_con_lai=tien), "lenh_mua_lo100", "lenh", excel=True)
     st.caption(kn.CANH_BAO)
     so_sanh_hai_cau_hinh(cfg, p, cac_ma, kqd)
+
+
+def canh_bao_tung_ma(w: pd.Series, p: dict, ch: dict) -> None:
+    """Cảnh báo dữ liệu và rủi ro của từng mã trong danh mục đang xem."""
+    nay = dac_trung_theo_thang()[thang_hien_tai()].set_index("ma")
+    cb = dm.canh_bao_danh_muc(w, nay["gtgd_60"], doc_gia(cac_ma=list(w.index)), nay["nam_bctc"], p, p["canh_bao"],
+                              st.session_state["dk_gtgd"] * 1e9)
+    st.subheader("Cảnh báo từng mã trong danh mục")
+    if len(cb):
+        for r in cb.itertuples():
+            st.warning(f"**{r.ma} · {r.loai}:** {r.noi_dung}.")
+    else:
+        st.success("Không mã nào chạm các mức cảnh báo về tỷ trọng, thanh khoản hay giá giảm sâu.")
 
 
 def so_sanh_hai_cau_hinh(cfg: dict, p: dict, cac_ma: list, kqd: dict) -> None:
@@ -974,7 +1111,7 @@ def so_sanh_hai_cau_hinh(cfg: dict, p: dict, cac_ma: list, kqd: dict) -> None:
         with col:
             st.markdown(f"**{ten}** · `{x['ma_bam']}` · {x['muc_tieu']}")
             st.markdown(f"Lợi suất {pct(x['hs']['loi_suat'])} · σ {pct(x['hs']['do_lech'])} · Sharpe {so(x['hs']['sharpe'])}")
-            st.dataframe(x["ty_trong"].rename("ty_trong").to_frame().style.format("{:.1%}"), width="stretch")
+            hien_bang(x["ty_trong"].rename("ty_trong").to_frame().style.format("{:.1%}"), width="stretch")
 
 
 # ============================================================ TAB 5
@@ -984,9 +1121,50 @@ def kiem_thu_cau_hinh(cfg_json: str, p_json: str) -> tuple[pd.DataFrame, pd.Data
     ch = cau_hinh()
     cfg, p = json.loads(cfg_json), json.loads(p_json)
     cfg["dieu_kien"]["so_thang_toi_thieu"] = ch["kiem_thu"]["so_thang_toi_thieu"]
-    ls = loi_suat()
-    return kt.mo_phong(dac_trung_theo_thang(), ls, ls["VNINDEX"], ch, cfg, p, p["muc_tieu"], ch["kiem_thu"]["phi"], ma_bi_chan(),
-                       pd.Period(ch["kiem_thu"]["thang_bat_dau"], "M"), ls.index.max())
+    ls, m = loi_suat(), kq("cong_tac_m_lich_su.csv")
+    return kt.mo_phong(dac_trung_theo_thang(), ls, ls["VNINDEX"], ch, cfg, p, p["muc_tieu"], ch["kiem_thu"]["phi"], thang_bi_chan(),
+                       pd.Period(ch["kiem_thu"]["thang_bat_dau"], "M"), ls.index.max(), ls_giu=doc_loi_suat_thang("loi_suat_nam_giu.parquet"),
+                       m_bat=pd.Series(m["bat"].astype(bool).values, index=pd.PeriodIndex(m["thang"], freq="M")), che_do_m=ch["kiem_thu"]["che_do_m"])
+
+
+def muc_phu_thuoc(hq: pd.DataFrame) -> None:
+    """Kết quả phụ thuộc vào tháng chọn mã, số mã và một vài năm: nêu thẳng ngay dưới con số chính."""
+    dn, nam, gd = kq("do_nhay_nguong.csv"), kq("kiem_thu_dong_gop_nam.csv"), kq("kiem_thu_theo_giai_doan.csv")
+    if dn.empty or nam.empty:
+        return
+    st.subheader("Phần vượt VN-Index đến từ đâu")
+    goc, vni = dn.iloc[0]["cagr_moi"], gd[(gd["giai_doan"] == "Dữ liệu mới") & (gd["chien_luoc"] == "VN-Index")]["cagr"].iloc[0]
+    th = dn[dn["nhom"] == "Tháng chọn lại mã"]
+    kem = int((th["cagr_moi"] <= vni).sum())
+    n5 = dn[dn["bien_the"] == "N = 5"]["cagr_moi"].iloc[0]
+    lon = nam.sort_values("chenh", ascending=False).head(3)
+    st.warning(f"Con số {pct(goc)}/năm ứng với việc chọn mã vào **tháng 5**, mức cao nhất trong 12 tháng đã thử. Chuyển sang tháng khác, kết quả từ "
+               f"{pct(th['cagr_moi'].min())} đến {pct(th['cagr_moi'].max())}/năm và {kem}/11 tháng không hơn VN-Index ({pct(vni)}). Với N = 5 mã, kết quả là {pct(n5)}. "
+               f"Phần vượt tập trung ở các năm {', '.join(str(int(x)) for x in sorted(lon['nam']))}: bỏ riêng năm {int(lon.iloc[0]['nam'])} thì chênh lệch còn "
+               f"{pct(lon.iloc[0]['chenh_cagr_neu_bo_nam'])}/năm.")
+    c1, c2 = st.columns(2)
+    x = pd.concat([th, dn.iloc[[0]].assign(bien_the="Tháng 5")])
+    x = x.assign(thang=x["bien_the"].str.extract(r"(\d+)")[0].astype(int)).sort_values("thang")
+    with c1:
+        fig = px.bar(x, x="thang", y="cagr_moi", text_auto=".1%", labels={"thang": "Tháng chọn lại mã", "cagr_moi": "CAGR dữ liệu mới"}, color_discrete_sequence=[NAVY])
+        fig.add_hline(y=vni, line_dash="dash", line_color=DO, annotation_text=f"VN-Index {pct(vni)}")
+        fig.update_xaxes(dtick=1)
+        fig.update_yaxes(tickformat=".0%")
+        st.plotly_chart(bo_cuc(fig, 320), width="stretch")
+        cach_doc("Cùng một bộ lọc, chỉ khác tháng chọn lại mã. Cột thấp hơn vạch đỏ là kém VN-Index.")
+    with c2:
+        fig = px.bar(nam, x="nam", y="chenh", text_auto=".1%", labels={"nam": "Năm", "chenh": "Danh mục trừ VN-Index"}, color_discrete_sequence=[CAM])
+        fig.update_yaxes(tickformat=".0%")
+        st.plotly_chart(bo_cuc(fig, 320), width="stretch")
+        cach_doc("Chênh lệch lợi suất từng năm so với VN-Index; năm 2026 tính tới hết tháng 11.")
+    st.markdown("**Kết quả theo từng giai đoạn**")
+    hien_bang(gd[["giai_doan", "tu", "den", "chien_luoc", "cagr", "sharpe", "sut_giam_lon_nhat", "t_nw_vuot_troi"]].style.format(
+        {"cagr": "{:.1%}", "sharpe": "{:.2f}", "sut_giam_lon_nhat": "{:.1%}", "t_nw_vuot_troi": "{:.2f}"}, na_rep="–"), hide_index=True, width="stretch")
+    with st.expander("Bảng độ nhạy đầy đủ: đổi một tham số mỗi lần, có và không có công tắc M"):
+        cot = {c: "{:.1%}" for c in dn if c.startswith(("cagr", "sut_giam"))} | {c: "{:.2f}" for c in dn if c.startswith(("t_", "sharpe"))} | {"so_ma_tb": "{:.1f}"}
+        hien_bang(dn.style.format(cot), hide_index=True, width="stretch")
+        tai_bang(dn, "do_nhay_nguong", "dn")
+        st.caption("Chỉ để công bố; tham số mặc định không đổi theo bảng này.")
 
 
 def tab_kiem_thu() -> None:
@@ -1010,16 +1188,17 @@ def tab_kiem_thu() -> None:
             r_cfg, nk_cfg = kiem_thu_cau_hinh(json.dumps(cfg, sort_keys=True), json.dumps(p, sort_keys=True))
         chuoi[f"Cấu hình đang chọn ({loc.ma_bam_cau_hinh(cfg)})"] = r_cfg["ls_rong"]
         with st.expander("Nhật ký tái cân bằng của cấu hình đang chọn"):
-            st.dataframe(nk_cfg, hide_index=True, width="stretch")
+            hien_bang(nk_cfg, hide_index=True, width="stretch")
     hq = kt.theo_pha(chuoi, moc_p, rf_t, r_tt, {})
     st.caption(f"Tái cân bằng tháng {ch['kiem_thu']['thang_tai_can_bang']} hằng năm, từ {k['thang_dau']} tới {k['thang_cuoi']} (dữ liệu tới tháng "
-               f"{k['thang_cuoi']}); phí {pct(ch['kiem_thu']['phi'])} trên phần danh mục thay đổi; mốc cắt {moc_p}.")
+               f"{k['thang_cuoi']}); phí {pct(ch['kiem_thu']['phi'])} trên phần danh mục thay đổi, kể cả khi mua bán vì công tắc M; mốc cắt {moc_p}. "
+               f"Chạy ngày {k.get('ngay_chay', '–')}, mã băm tham số {k.get('ma_bam_tham_so', '–')}. Đây là số MÔ PHỎNG trên dữ liệu quá khứ, không phải giao dịch thật.")
     h = hq.set_index(["pha", "chien_luoc"])
     pha_moi = "Dữ liệu mới (> mốc cắt)"
     c = st.columns(4)
     for i, pha in enumerate(["Học (≤ mốc cắt)", pha_moi, "Toàn kỳ"]):
         a, v = h.loc[(pha, "Cấu hình hiện tại"), "cagr"], h.loc[(pha, "VN-Index"), "cagr"]
-        kpi(c[i], f"CAGR {pha}", pct(a), f"VN-Index {pct(v)} → {'THẮNG' if a > v else 'THUA'}")
+        kpi(c[i], f"Lợi suất/năm, {pha}", pct(a), f"VN-Index {pct(v)} (MÔ PHỎNG)")
     sg = kq("kiem_thu_suy_giam.csv")
     kpi(c[3], "Suy giảm ngoài mẫu bình quân", so(sg[sg["chien_luoc"] == "Cấu hình hiện tại"]["suy_giam"].mean()), "Sharpe kỳ vọng − thực hiện")
     a, v = h.loc[(pha_moi, "Cấu hình hiện tại"), "cagr"], h.loc[(pha_moi, "VN-Index"), "cagr"]
@@ -1028,11 +1207,13 @@ def tab_kiem_thu() -> None:
     else:
         st.success(f"Trên dữ liệu mới, cấu hình mặc định đạt {pct(a)}/năm so với VN-Index {pct(v)}/năm. p Newey-West của lợi suất vượt trội "
                    f"tháng = {so(h.loc[(pha_moi, 'Cấu hình hiện tại'), 'p_nw_vuot_troi'], 2)} (p ≥ 0,05 nghĩa là chưa đủ bằng chứng thống kê).")
+    muc_phu_thuoc(hq)
+    st.subheader("Bảng so sánh các chiến lược")
     pha = st.radio("Pha", ["Học (≤ mốc cắt)", pha_moi, "Toàn kỳ"], index=1, horizontal=True, key="pha_kt")
     dinh_dang = ({c_: "{:.1%}" for c_ in ["cagr", "do_lech_nam", "sut_giam_lon_nhat", "tong_loi_suat", "alpha_nam", "vuot_troi_tb_thang"]}
                  | {c_: "{:.2f}" for c_ in ["sharpe", "beta", "t_nw_vuot_troi"]} | {c_: "{:.3f}" for c_ in ["p_alpha", "p_nw_vuot_troi"]})
     bang = hq[hq["pha"] == pha].drop(columns="pha")
-    st.dataframe(bang.style.format({k_: v_ for k_, v_ in dinh_dang.items() if k_ in bang}, na_rep="–"), hide_index=True, width="stretch")
+    hien_bang(bang.style.format({k_: v_ for k_, v_ in dinh_dang.items() if k_ in bang}, na_rep="–"), hide_index=True, width="stretch")
     tai_bang(hq, "kiem_thu_hieu_qua", "hq", excel=True)
     mac = [x for x in ["Cấu hình hiện tại", "Lọc + Chia đều", "Chia đều toàn bộ nhóm đủ điều kiện", "VN-Index"] if x in chuoi]
     chon = st.multiselect("Chiến lược trên biểu đồ", list(chuoi), default=mac + [x for x in chuoi if x.startswith("Cấu hình đang")], key="kt_chon")
@@ -1043,6 +1224,7 @@ def tab_kiem_thu() -> None:
     fig.add_vrect(x0=lsm.index.min().to_timestamp(), x1=moc_p.to_timestamp(how="end"), fillcolor="#DDE3F0", opacity=0.45, line_width=0,
                   annotation_text="Pha học", annotation_position="top left")
     fig.update_yaxes(title="log giá trị tích luỹ")
+    fig.update_xaxes(range=[lsm.index.min().to_timestamp(), lsm.index.max().to_timestamp(how="end")])
     st.plotly_chart(bo_cuc(fig, 420), width="stretch")
     cach_doc("Trục tung log: độ dốc là tốc độ tăng trưởng. Vùng xanh nhạt là pha học (≤ mốc cắt), phần còn lại là dữ liệu mới.")
     fig = go.Figure()
@@ -1062,12 +1244,12 @@ def tab_kiem_thu() -> None:
     c1, c2 = st.columns(2)
     with c1:
         st.markdown("**Tách đóng góp (ablation)**")
-        thu_tu = ["Chia đều toàn bộ nhóm đủ điều kiện", "Lọc + Chia đều", "Lọc + Rủi ro thấp nhất", "Lọc + Sharpe cao nhất"]
+        thu_tu = ["Chia đều toàn bộ nhóm đủ điều kiện", "Lọc + Chia đều", "Lọc + Sharpe cao nhất", "Cấu hình hiện tại"]
         ab = kt.bang_ablation(hq, thu_tu, pha)
         fig = px.bar(ab, x="chien_luoc", y="cagr", text_auto=".1%", color_discrete_sequence=[NAVY], labels={"cagr": "CAGR", "chien_luoc": ""})
         fig.update_yaxes(tickformat=".0%")
         st.plotly_chart(bo_cuc(fig, 320), width="stretch")
-        cach_doc("Mỗi cột thêm một tầng: chia đều mọi mã → thêm bộ lọc → thêm tối ưu. Chênh giữa hai cột liền nhau là đóng góp của tầng đó.")
+        cach_doc("Mỗi cột thêm một tầng: chia đều mọi mã → thêm bộ lọc → thêm tối ưu → thêm công tắc M. Chênh giữa hai cột liền nhau là đóng góp của tầng đó.")
     with c2:
         st.markdown("**Sharpe kỳ vọng vs thực hiện**")
         x = sg[sg["chien_luoc"].isin(["Cấu hình hiện tại", "Lọc + Rủi ro thấp nhất"])].dropna(subset=["sharpe_thuc_hien", "sharpe_ky_vong"])
@@ -1078,13 +1260,13 @@ def tab_kiem_thu() -> None:
         fig.add_scatter(x=[-mx, mx], y=[-mx, mx], mode="lines", line=dict(color=XAM, dash="dot"), name="y = x")
         st.plotly_chart(bo_cuc(fig, 320), width="stretch")
         cach_doc("Điểm nằm dưới đường chéo: tối ưu hoá đã hứa nhiều hơn làm được (suy giảm ngoài mẫu; Michaud, 1989).")
-    st.markdown("**Độ nhạy phí (phép thử duy nhất được phép)**")
-    st.dataframe(kq("kiem_thu_do_nhay_phi.csv")[["chien_luoc", "phi", "cagr", "sharpe", "sut_giam_lon_nhat"]].style.format(
+    st.markdown("**Độ nhạy phí**")
+    hien_bang(kq("kiem_thu_do_nhay_phi.csv")[["chien_luoc", "phi", "cagr", "sharpe", "sut_giam_lon_nhat"]].style.format(
         {"phi": "{:.1%}", "cagr": "{:.2%}", "sharpe": "{:.2f}", "sut_giam_lon_nhat": "{:.1%}"}), hide_index=True, width="stretch")
     st.markdown("**Bốn sai lệch**")
-    st.dataframe(kq("kiem_thu_sai_lech.csv"), hide_index=True, width="stretch")
+    hien_bang(kq("kiem_thu_sai_lech.csv"), hide_index=True, width="stretch")
     with st.expander("Nhật ký tái cân bằng (các chiến lược của pipeline)"):
-        st.dataframe(kq("kiem_thu_nhat_ky.csv"), hide_index=True, width="stretch")
+        hien_bang(kq("kiem_thu_nhat_ky.csv"), hide_index=True, width="stretch")
     de_hieu("Kiểm thử walk-forward giả lập đúng những gì một người có thể biết tại từng thời điểm: chỉ dùng BCTC đã công bố và giá tới tháng "
             "trước. Pha 'dữ liệu mới' quan trọng nhất vì không dùng để chọn tham số. Có dữ liệu mới thật: chạy tai_du_lieu.py --cap_nhat "
             "rồi chay_pipeline.py thì kết quả tự kéo dài.")
@@ -1099,9 +1281,9 @@ def cong_tac_m_chi_tiet(ch: dict, tt: dict) -> None:
     n = ch["khuyen_nghi"]["ma_thang_cong_tac"]
     with st.expander(f"Công tắc M là gì, vì sao cần, và nó đã hoạt động ra sao ({kc['thang_dau']} → {kc['thang_cuoi']})", expanded=True):
         st.markdown(f"**Luật:** đầu mỗi tháng, so VN-Index cuối tháng trước với trung bình {n} tháng gần nhất (MA{n}). Trên MA thì **BẬT** "
-                    "(được phép Mua), dưới MA thì **TẮT** (không mở vị thế Mua mới). Chỉ dùng giá đã biết nên không nhìn trước. "
+                    "(được phép Mua), dưới MA thì **TẮT** (không mua mới, mã đang giữ vẫn giữ). Chỉ dùng giá đã biết nên không nhìn trước. "
                     "**Vì sao:** triết lý giá trị–chất lượng chọn *mã nào*; công tắc M trả lời *khi nào giải ngân*, tương ứng bước 'vĩ mô / "
-                    "chọn thời điểm' trong quy trình ghép trường phái ở bài giảng chương 3. Tham số MA cố định theo đề bài, không dò.")
+                    "chọn thời điểm' của quy trình đầu tư. Độ dài MA10 lấy theo Faber (2007), không dò.")
         x = lsm.copy()
         x["thang"] = pd.PeriodIndex(x["thang"], freq="M").to_timestamp()
         fig = go.Figure()
@@ -1117,7 +1299,7 @@ def cong_tac_m_chi_tiet(ch: dict, tt: dict) -> None:
         bang = pd.DataFrame({"Chỉ tiêu": ["CAGR", "Sharpe", "Sụt giảm lớn nhất", "1 đồng thành"],
                              "Theo công tắc M (giữ VN-Index khi BẬT, gửi tiền Rf khi TẮT)": [pct(a["cagr"]), so(a["sharpe"]), pct(a["sut_giam_lon_nhat"]), so(a["gia_tri_1_dong"])],
                              "Mua và giữ VN-Index": [pct(b["cagr"]), so(b["sharpe"]), pct(b["sut_giam_lon_nhat"]), so(b["gia_tri_1_dong"])]})
-        st.dataframe(bang, hide_index=True, width="stretch")
+        hien_bang(bang, hide_index=True, width="stretch")
         st.markdown(f"Công tắc BẬT {so(kc['so_thang_bat'], 0)}/{so(kc['so_thang'], 0)} tháng ({pct(kc['ty_le_bat'], 0)}), đổi trạng thái "
                     f"{kc['so_lan_doi_trang_thai']} lần. Lợi suất VN-Index bình quân tháng khi BẬT {pct(kc['ls_tb_thang_khi_bat'], 2)}, khi TẮT "
                     f"{pct(kc['ls_tb_thang_khi_tat'], 2)} (Welch p = {so(kc['p_welch_bat_vs_tat'], 2)}). "
@@ -1133,13 +1315,13 @@ def xem_thu_m(knr: pd.DataFrame, ch: dict) -> None:
     mua = x[x["khuyen_nghi"] == "Mua"]
     st.info(f"**GIẢ ĐỊNH, không phải khuyến nghị thật.** Giữ nguyên 5 điều kiện còn lại của từng mã, chỉ coi điều kiện (6) là đạt. "
             f"Khi đó robot sẽ xếp **{len(mua)} mã Mua**, {so((x['khuyen_nghi'] == 'Giữ').sum(), 0)} Giữ, "
-            f"{so((x['khuyen_nghi'] == 'Tránh').sum(), 0)} Tránh. Khuyến nghị thật vẫn là 0 Mua vì thị trường chung đang dưới MA10.")
+            f"{so((x['khuyen_nghi'] == 'Tránh').sum(), 0)} Tránh. Khuyến nghị thật vẫn là {(knr['khuyen_nghi'] == 'Mua').sum()} Mua vì thị trường chung đang dưới MA10.")
     if len(mua):
         hien = mua[["ma", "ten", "san", "ly_do"] + list(kn.TEN_DK)[1:5]].rename(columns=kn.TEN_DK)
-        st.dataframe(hien.rename(columns={"ma": "Mã", "ten": "Tên", "san": "Sàn", "ly_do": "Lý do (giả định M bật)"}).sort_values("Mã"),
+        hien_bang(hien.rename(columns={"ma": "Mã", "ten": "Tên", "san": "Sàn", "ly_do": "Lý do (giả định M bật)"}).sort_values("Mã"),
                      hide_index=True, width="stretch")
         cach_doc("Đây là danh sách 'chờ tín hiệu': các mã đã đạt điều kiện doanh nghiệp/rủi ro/kỹ thuật, chỉ còn chờ thị trường chung "
-                 "vượt lại MA10. Chúng không nhất thiết trùng 7 mã của danh mục tối ưu (trang 4) vì robot dùng luật khác bộ lọc.")
+                 "vượt lại MA10. Chúng không nhất thiết trùng các mã của danh mục tối ưu (trang 4) vì robot dùng luật khác bộ lọc.")
 
 
 def tab_khuyen_nghi() -> None:
@@ -1174,17 +1356,17 @@ def tab_khuyen_nghi() -> None:
         x = x[x["ma"].str.contains(tim.upper())]
     hien = x[["ma", "ten", "san", "khuyen_nghi", "ly_do"] + list(kn.TEN_DK)].rename(columns=kn.TEN_DK)
     hien["khuyen_nghi"] = hien["khuyen_nghi"].map({"Mua": "🟢 Mua", "Giữ": "🟡 Giữ", "Tránh": "🔴 Tránh"})
-    st.dataframe(hien.sort_values("ma"), hide_index=True, width="stretch")
+    hien_bang(hien.sort_values("ma"), hide_index=True, width="stretch")
     tai_bang(x, "khuyen_nghi", "kn", excel=True)
     st.subheader("Kiểm chứng robot bằng lợi suất năm sau")
     nh = kq("kiem_chung_robot_nhom.csv")
     if len(nh):
-        st.dataframe(nh[nh["nam"].astype(str) == "Gộp"], hide_index=True, width="stretch")
+        hien_bang(nh[nh["nam"].astype(str) == "Gộp"], hide_index=True, width="stretch")
         fig = px.bar(nh[nh["nam"].astype(str) != "Gộp"], x="nam", y="ls_tb", color="khuyen_nghi", barmode="group",
                      color_discrete_map={"Mua": XANH, "Giữ": VANG, "Tránh": DO}, labels={"ls_tb": "Lợi suất bình quân năm sau", "nam": ""})
         st.plotly_chart(bo_cuc(fig, 320), width="stretch")
         cach_doc("Nếu robot có ích, cột xanh (Mua) phải cao hơn cột đỏ (Tránh) ở hầu hết các năm; năm không có cột xanh là năm không có mã Mua.")
-        st.dataframe(kq("kiem_chung_robot.csv"), hide_index=True, width="stretch")
+        hien_bang(kq("kiem_chung_robot.csv"), hide_index=True, width="stretch")
     st.subheader("Mô hình dự báo lợi suất tháng (chỉ tham khảo)")
     d = kq_json("du_bao.json")
     if d:
@@ -1194,7 +1376,7 @@ def tab_khuyen_nghi() -> None:
                                    "Top − bottom 10%/tháng": v.get("top_bottom_tb_thang")}
                              for ten, v in {"Random Forest": mh["random_forest"], "Hồi quy tuyến tính": mh["hoi_quy_tuyen_tinh"],
                                             "Ngây thơ (TB lịch sử)": mh["ngay_tho"]}.items()}).T
-        st.dataframe(bang.style.format("{:.4f}", na_rep="–"), width="stretch")
+        hien_bang(bang.style.format("{:.4f}", na_rep="–"), width="stretch")
         lay_mau = d.get("so_qs_train_truoc_lay_mau", 0) > d["so_qs_train"]
         st.markdown(f"**Kết luận:** {d.get('ket_luan', '')} Train {d['thang_train'][0]}→{d['thang_train'][1]} ({so(d['so_qs_train'], 0)} quan sát"
                     f"{', lấy mẫu ngẫu nhiên seed cố định từ ' + so(d['so_qs_train_truoc_lay_mau'], 0) if lay_mau else ''}), "
@@ -1202,6 +1384,7 @@ def tab_khuyen_nghi() -> None:
                     "ngoài mẫu của học máy thường nhỏ.")
         ds_ = kq("du_bao_do_sau.csv")
         if len(ds_):
+            ds_ = ds_.rename(columns={"rmse_train": "Tập huấn luyện", "rmse_test": "Tập kiểm tra"})
             fig = px.line(ds_.melt(id_vars="do_sau"), x="do_sau", y="value", color="variable", markers=True,
                           labels={"do_sau": "Độ sâu cây tối đa", "value": "RMSE", "variable": ""}, color_discrete_sequence=[NAVY, CAM])
             st.plotly_chart(bo_cuc(fig, 300), width="stretch")
@@ -1244,7 +1427,7 @@ def tab_hoi_dap() -> None:
             with st.expander("Bot đã hiểu câu hỏi thế nào"):
                 st.markdown(hieu)
                 if so_lieu:
-                    st.dataframe(pd.DataFrame(so_lieu)[["nhan", "chuoi", "nguon"]], hide_index=True, width="stretch")
+                    hien_bang(pd.DataFrame(so_lieu)[["nhan", "chuoi", "nguon"]], hide_index=True, width="stretch")
     st.caption(kn.CANH_BAO)
 
 

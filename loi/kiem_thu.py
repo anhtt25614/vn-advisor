@@ -1,9 +1,10 @@
 """Kiểm thử walk-forward: dữ liệu quá khứ (học) → dữ liệu mới.
 
-Mỗi tháng tái cân bằng t (tháng 5 hằng năm): sàng lọc bằng bảng đặc trưng THEO THỜI ĐIỂM của tháng t (giá tới cuối t−1,
-BCTC năm được phép dùng ở t) → chọn N mã → ước lượng trên tối đa 60 tháng tới t−1 → tối ưu → giữ 12 tháng.
-Phí trên phần danh mục thay đổi. Mã không có lợi suất trong tháng (tạm ngừng/huỷ niêm yết) tính lợi suất 0 tháng đó
-(giữ ở giá giao dịch cuối cùng; không mô phỏng được giá trị thu hồi khi huỷ niêm yết).
+Mỗi tháng tái cân bằng t (tháng 5 hằng năm): sàng lọc bằng bảng đặc trưng THEO THỜI ĐIỂM của tháng t (giá tới cuối t−1, BCTC năm
+được phép dùng ở t, danh sách chặn chỉ gồm mã đã lộ lỗi tới cuối t−1) → chọn N mã → ước lượng trên tối đa 60 tháng tới t−1 → tối ưu
+→ giữ tới lần chọn sau. Phí tính trên phần danh mục thay đổi, kể cả khi mua bán vì công tắc M. Tiền chưa đầu tư hưởng Rf (GIẢ ĐỊNH).
+Mã ngừng giao dịch hẳn khi đang nắm giữ bị ghi lỗ (du_lieu.loi_suat_nam_giu; mức lỗ là giả định, lý do phải tính: Shumway, 1997), phần còn lại chuyển thành tiền.
+Công tắc M (che_do_m): "chan_mua_moi" = M tắt thì không mua thêm, vẫn giữ mã còn đạt; "thoat_het" = M tắt thì bán hết; "khong" = bỏ qua.
 Suy giảm ngoài mẫu = Sharpe kỳ vọng lúc tối ưu − Sharpe thực hiện 12 tháng sau (Michaud, 1989; DeMiguel et al., 2009).
 """
 import numpy as np
@@ -12,6 +13,7 @@ import statsmodels.api as sm
 
 from loi import danh_muc as dm
 from loi import loc
+from loi.chat_luong import chan_toi
 
 
 def chon_tai_thang(bang_thang: pd.DataFrame, ch: dict, cfg: dict, ma_bi_chan: set, chi_dieu_kien: bool) -> list[str]:
@@ -28,18 +30,22 @@ def ty_trong_tai_thang(ds: list[str], ls: pd.DataFrame, r_tt: pd.Series, t: pd.P
     if not ds:
         return pd.Series(dtype=float), np.nan, "không mã nào đạt: giữ tiền mặt"
     n = len(ds)
-    deu = pd.Series(1 / n, index=ds)
+    deu = dm.chia_deu_trong_tran(ds, pdm["tran"])
     qua_khu = ls.loc[:t - 1, ds]
     canh_bao = dm.kiem_rang_buoc(n, pdm["san"], pdm["tran"])
     if phuong_an == "Chia đều" or canh_bao:
         # chia đều không cần tối ưu: chỉ ước lượng μ, Σ để có Sharpe kỳ vọng
-        ghi_chu = "ràng buộc không khả thi: chia đều" if (canh_bao and phuong_an != "Chia đều") else ""
+        ghi_chu = ""
+        if deu.sum() < 1 - 1e-9:
+            ghi_chu = f"chỉ {n} mã đạt: mỗi mã tối đa {pdm['tran']:.0%}, còn lại giữ tiền"
+        elif canh_bao and phuong_an != "Chia đều":
+            ghi_chu = "ràng buộc không khả thi: chia đều"
         if n < 2:
             return deu, np.nan, ghi_chu
         x = dm.cua_so_uoc_luong(qua_khu.tail(pdm["cua_so_thang"]), pdm["so_thang_uoc_luong_toi_thieu"])
         mu, _ = dm.uoc_luong_mu(x, r_tt.loc[:t - 1], rf, pdm["che_do_mu"], pdm["lambda_thu_hep"])
         cov = dm.uoc_luong_sigma(x, pdm["che_do_sigma"])
-        return deu, float(dm.hieu_suat(deu.values, mu, cov, rf)["sharpe"]), ghi_chu
+        return deu, float(dm.hieu_suat((deu / deu.sum()).values, mu, cov, rf)["sharpe"]), ghi_chu
     try:
         kq = dm.xay_danh_muc(qua_khu, r_tt.loc[:t - 1], rf, pdm)
     except (ValueError, np.linalg.LinAlgError):
@@ -47,34 +53,58 @@ def ty_trong_tai_thang(ds: list[str], ls: pd.DataFrame, r_tt: pd.Series, t: pd.P
     return kq["ty_trong"][phuong_an], float(kq["hieu_suat"].loc[phuong_an, "sharpe"]), ""
 
 
+def _giao_dich(w: pd.Series, dich: pd.Series, bat: bool, che_do: str, chon_lai: bool, cho_mua: bool) -> tuple[pd.Series, bool, str]:
+    """Tỷ trọng sau giao dịch đầu tháng. dich = tỷ trọng đã chọn ở lần tái cân bằng gần nhất. Trả (tỷ trọng, còn chờ mua, lý do)."""
+    if che_do == "thoat_het":
+        if not bat:
+            return dich.iloc[:0], True, "M tắt: bán hết" if len(w) else ""
+        return (dich, False, "chọn lại mã" if chon_lai else "M bật lại: mua") if (chon_lai or cho_mua) else (w, False, "")
+    if che_do == "chan_mua_moi" and not bat:
+        if not chon_lai:
+            return w, cho_mua, ""
+        giu = pd.concat([w, dich], axis=1, keys=["w", "d"]).fillna(0.0).min(axis=1)   # chỉ bán, không mua thêm
+        return giu[giu > 1e-9], True, "chọn lại mã, M tắt: chỉ bán, chưa mua"
+    if chon_lai or cho_mua:
+        return dich, False, "chọn lại mã" if chon_lai else "M bật lại: mua đủ"
+    return w, False, ""
+
+
 def mo_phong(dac_trung: dict, ls: pd.DataFrame, r_tt: pd.Series, ch: dict, cfg: dict, pdm: dict, phuong_an: str,
-             phi: float, ma_bi_chan: set, thang_dau: pd.Period, thang_cuoi: pd.Period | None = None,
-             chi_dieu_kien: bool = False) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Mô phỏng walk-forward. dac_trung: {tháng: bảng đặc trưng tháng đó}. Trả (bảng tháng, nhật ký tái cân bằng)."""
+             phi: float, ma_bi_chan, thang_dau: pd.Period, thang_cuoi: pd.Period | None = None,
+             chi_dieu_kien: bool = False, ls_giu: pd.DataFrame | None = None, m_bat: pd.Series | None = None,
+             che_do_m: str = "khong") -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Mô phỏng walk-forward. dac_trung: {tháng: bảng đặc trưng tháng đó}; ma_bi_chan: {mã: tháng lộ lỗi} hoặc tập cố định;
+    ls: lợi suất tháng để ước lượng; ls_giu: lợi suất khi đang nắm giữ (gồm lỗ do ngừng giao dịch), bỏ trống thì dùng ls và ô thiếu = 0;
+    m_bat: trạng thái công tắc M đầu mỗi tháng. Trả (bảng tháng, nhật ký chọn mã)."""
     kt = ch["kiem_thu"]
     rf = ch["rf"]["nam"]
     thang_cuoi = thang_cuoi or ls.index.max()
-    w = pd.Series(dtype=float)
+    nam_giu = ls.fillna(0.0) if ls_giu is None else ls_giu
+    che_do = che_do_m if m_bat is not None else "khong"
+    w, dich, cho_mua = pd.Series(dtype=float), pd.Series(dtype=float), False
     rows, nhat_ky = [], []
     for t in pd.period_range(thang_dau, thang_cuoi, freq="M"):
-        vq = 0.0
-        if (t == thang_dau or t.month == kt["thang_tai_can_bang"]) and t in dac_trung:
-            ds = [m for m in chon_tai_thang(dac_trung[t], ch, cfg, ma_bi_chan, chi_dieu_kien) if m in ls.columns]
-            moi, sh_kv, ghi_chu = ty_trong_tai_thang(ds, ls, r_tt, t, rf, pdm, phuong_an)
-            hop = moi.index.union(w.index)
-            vq = float((moi.reindex(hop, fill_value=0) - w.reindex(hop, fill_value=0)).abs().sum())
-            w = moi
-            nhat_ky.append({"thang": str(t), "so_ma": len(w), "ma": ", ".join(w.index[:40]), "sharpe_ky_vong": sh_kv,
-                            "ty_trong": ", ".join(f"{m} {v:.1%}" for m, v in w.sort_values(ascending=False).head(40).items()),
-                            "ghi_chu": ghi_chu})
-        r = ls.loc[t, w.index].astype(float).fillna(0.0) if (len(w) and t in ls.index) else pd.Series(dtype=float)
-        ls_gop = float((w * r).sum()) if len(w) else 0.0
+        bat = bool(m_bat.get(t, True)) if m_bat is not None else True
+        chon_lai = (t == thang_dau or t.month == kt["thang_tai_can_bang"]) and t in dac_trung
+        if chon_lai:
+            ds = [m for m in chon_tai_thang(dac_trung[t], ch, cfg, chan_toi(ma_bi_chan, t), chi_dieu_kien) if m in ls.columns]
+            dich, sh_kv, ghi_chu = ty_trong_tai_thang(ds, ls, r_tt, t, rf, pdm, phuong_an)
+            nhat_ky.append({"thang": str(t), "so_ma": len(dich), "ma": ", ".join(dich.index[:40]), "sharpe_ky_vong": sh_kv,
+                            "ty_trong": ", ".join(f"{m} {v:.1%}" for m, v in dich.sort_values(ascending=False).head(40).items()),
+                            "ghi_chu": ghi_chu, "cong_tac_m": "BẬT" if bat else "TẮT"})
+        moi, cho_mua, ly_do = _giao_dich(w, dich, bat, che_do, chon_lai, cho_mua)
+        hop = moi.index.union(w.index)
+        vq = float((moi.reindex(hop, fill_value=0) - w.reindex(hop, fill_value=0)).abs().sum()) if ly_do else 0.0
+        w = moi
+        r = nam_giu.loc[t].reindex(w.index).astype(float) if (len(w) and t in nam_giu.index) else pd.Series(dtype=float)
+        w, r = w[r.notna()] if len(w) else w, r.dropna()      # mã đã ghi lỗ ở tháng trước: phần còn lại là tiền
+        tien = max(0.0, 1.0 - float(w.sum()))
+        ls_gop = float((w * r).sum()) + tien * rf / 12
         chi_phi = phi * vq
         rows.append({"thang": t, "ls_gop": ls_gop, "chi_phi": chi_phi, "ls_rong": (1 - chi_phi) * (1 + ls_gop) - 1,
-                     "vong_quay": vq, "so_ma": len(w)})
-        if len(w):  # tỷ trọng trôi theo lợi suất
-            g = w * (1 + r)
-            w = g / g.sum() if g.sum() > 0 else w
+                     "vong_quay": vq, "so_ma": len(w), "ty_trong_tien": tien, "cong_tac_m": bat, "giao_dich": ly_do})
+        if len(w):  # tỷ trọng trôi theo lợi suất, mẫu số gồm cả tiền
+            w = w * (1 + r) / (1 + ls_gop)
     return pd.DataFrame(rows).set_index("thang"), pd.DataFrame(nhat_ky)
 
 
@@ -143,3 +173,15 @@ def bang_ablation(bang_pha: pd.DataFrame, thu_tu: list[str], pha: str = "Toàn k
     kq["cagr_tang_them"] = kq["cagr"].diff()
     kq["sharpe_tang_them"] = kq["sharpe"].diff()
     return kq.reset_index()
+
+
+def dong_gop_theo_nam(r: pd.Series, r_tt: pd.Series) -> pd.DataFrame:
+    """Mức chênh CAGR so với VN-Index phụ thuộc vào năm nào: chênh từng năm và chênh CAGR khi BỎ năm đó ra khỏi cả hai chuỗi."""
+    r_tt = r_tt.reindex(r.index)
+    cagr = lambda x: float((1 + x).prod() ** (12 / len(x)) - 1)
+    rows = []
+    for nam in sorted(set(r.index.year)):
+        trong, con = r.index.year == nam, r.index.year != nam
+        a, b = float((1 + r[trong]).prod() - 1), float((1 + r_tt[trong]).prod() - 1)
+        rows.append({"nam": nam, "danh_muc": a, "vnindex": b, "chenh": a - b, "chenh_cagr_neu_bo_nam": cagr(r[con]) - cagr(r_tt[con])})
+    return pd.DataFrame(rows)

@@ -19,7 +19,8 @@ from loi import loc
 from loi.du_lieu import DATA, KET_QUA, doc_cau_hinh, doc_danh_sach, doc_gia, doc_loi_suat_thang, doc_metadata
 
 CANH_BAO = "Ứng dụng phục vụ học tập, dựa trên dữ liệu quá khứ, không phải khuyến nghị đầu tư."
-UU_TIEN = ["giai_thich_ty_trong", "neu_thi", "so_sanh", "danh_muc", "loc", "xep_hang", "kiem_chung", "kiem_thu", "du_bao",
+NGOAI_PHAM_VI = ("ngan_han", "khong_lien_quan")
+UU_TIEN = ["ngan_han", "khong_lien_quan", "giai_thich_ty_trong", "neu_thi", "so_sanh", "danh_muc", "loc", "xep_hang", "kiem_chung", "kiem_thu", "du_bao",
            "dinh_gia", "khuyen_nghi", "fscore", "buffett", "capm", "rui_ro", "thanh_khoan", "ky_thuat", "thi_truong", "du_lieu",
            "gioi_han", "phuong_phap", "thuat_ngu", "huong_dan", "tong_quan"]
 NGUONG_TU = [  # (mẫu từ khoá đã bỏ dấu, id chỉ số trong sổ đăng ký)
@@ -184,6 +185,11 @@ def nhan_y_dinh(n: str, co_ma: bool) -> list[str]:
     """Các ý định trong một đoạn (đã bỏ dấu), sắp theo ưu tiên."""
     nn = " " + n + " "
     ds = [y for y, tu in kt.Y_DINH.items() if any(t in nn for t in tu)]
+    for y in NGOAI_PHAM_VI:                             # nằm ngoài việc ứng dụng làm: trả lời thẳng, không ghép với ý định khác
+        if y in ds:
+            return [y]
+    if co_ma and re.search(r"(vi sao|tai sao|ly do)( \w+){0,2} (chon|mua|nam giu)\b", nn):   # "Vì sao chọn MCH?": hỏi đúng mã đó
+        return ["giai_thich_ty_trong"]
     if "thuat_ngu" in ds and set(ds) & CHU_DE_RIENG:   # "giới hạn của ứng dụng là gì": hỏi chủ đề, không hỏi định nghĩa
         ds.remove("thuat_ngu")
     if "phuong_phap" in ds and re.search(r"phuong phap|ly thuyet", nn):   # "phương pháp Markowitz": hỏi phương pháp
@@ -503,7 +509,7 @@ def tl_buffett(kho: Kho, y: dict, s: SoLieu) -> str:
         khoi.append(_khoi(f"Buffett {_ten(kho, ma)} – BCTC {nam}", f"{ma} đạt {dat}/4 tiêu chí Buffett{' (ĐẠT)' if dat == 4 else ''}.",
                           [f"ROE bình quân 5 năm {r1} (ngưỡng {p['roe_tb_toi_thieu']:.0%})", f"ROE thấp nhất {r2} (ngưỡng {p['roe_nam_toi_thieu']:.0%})",
                            f"nợ/tổng tài sản {r3} (tối đa {p['no_tren_tai_san_toi_da']:.0%})", f"σROA {r4} (trung vị năm {tv})"],
-                          "Hagstrom (2013): Buffett chọn doanh nghiệp sinh lời cao, bền, ít nợ, lợi nhuận ổn định; mỗi tiêu chí so đúng ngưỡng mặc định.",
+                          "Hagstrom (2013): Buffett chọn doanh nghiệp sinh lời cao, bền, ít nợ, lợi nhuận ổn định; ngưỡng mặc định nằm trong bảng căn cứ ở trang 0.",
                           "Đạt 4/4 là ứng viên chất lượng để xem tiếp định giá; chưa nói gì về giá đắt hay rẻ.",
                           "Thiếu con hào kinh tế và chất lượng ban lãnh đạo; cần đủ 5 năm BCTC liền.", "chi_so_nam.csv"))
     return "\n\n".join(khoi) or _thieu_ma(kho, s, "buffett")
@@ -684,6 +690,8 @@ def tl_giai_thich_ty_trong(kho: Kho, y: dict, s: SoLieu, ngu_canh: dict) -> str:
         gt, nguon = kho.dm_gt, "danh_muc_giai_thich.csv"
     if gt.empty:
         return _thieu_ma(kho, s, "giai_thich_ty_trong")
+    if y["ma"] and not set(y["ma"]) & set(gt.index):      # mã không có trong danh mục: nói mã đó đạt, không đạt điều kiện nào
+        return tl_khuyen_nghi(kho, y, s)
     cac = [m for m in y["ma"] if m in gt.index] or gt["ty_trong"].sort_values(ascending=False).index[:3].tolist()
     khoi = []
     for m in cac[:3]:
@@ -716,8 +724,12 @@ def tl_kiem_thu(kho: Kho, y: dict, s: SoLieu) -> str:
     so.append("suy giảm ngoài mẫu bình quân " + s.them("suy giam tb", sg, "x2", "kiem_thu_suy_giam.csv"))
     toan = h.loc[("Toàn kỳ", "Cấu hình hiện tại")]
     p_txt = f"p Newey-West của vượt trội tháng {toan['p_nw_vuot_troi']:.2f}" if pd.notna(toan.get("p_nw_vuot_troi")) else ""
-    return _khoi("Kiểm thử walk-forward: cấu hình hiện tại vs VN-Index", "; ".join(kl) + ".", so,
-                 f"Tái cân bằng tháng 5, phí 0,3%, chỉ dùng thông tin đã công bố; {p_txt}. Suy giảm ngoài mẫu > 0 nghĩa là tối ưu hứa nhiều hơn "
+    dn = pd.read_csv(KET_QUA / "do_nhay_nguong.csv", encoding="utf-8")
+    th = dn[dn["nhom"] == "Tháng chọn lại mã"]["cagr_moi"]
+    so.append("nếu chọn lại mã vào tháng khác tháng 5, CAGR dữ liệu mới từ " + s.them("cagr thap nhat theo thang", th.min(), "%", "do_nhay_nguong.csv")
+              + " đến " + s.them("cagr cao nhat theo thang", th.max(), "%", "do_nhay_nguong.csv"))
+    return _khoi("Kiểm thử walk-forward: cấu hình hiện tại vs VN-Index", "; ".join(kl) + ". Kết quả phụ thuộc nhiều vào việc chọn mã trong tháng 5.", so,
+                 f"Tái cân bằng tháng 5, phí 0,3%, có công tắc M, chỉ dùng thông tin đã công bố; {p_txt}. Suy giảm ngoài mẫu > 0 nghĩa là tối ưu hứa nhiều hơn "
                  "làm được (Michaud, 1989; DeMiguel, Garlappi & Uppal, 2009).",
                  "Pha 'dữ liệu mới' quan trọng nhất vì không dùng để chọn tham số.",
                  "Số kỳ tái cân bằng ít nên sai số lớn; quá khứ không bảo đảm tương lai.", "kiem_thu_hieu_qua.csv")
@@ -772,7 +784,7 @@ def tl_thi_truong(kho: Kho, y: dict, s: SoLieu) -> str:
     return _khoi("Thị trường hiện tại", f"Công tắc M {'BẬT' if m['bat'] else 'TẮT'}: VN-Index {'trên' if m['bat'] else 'dưới'} MA10 tháng.",
                  [f"VN-Index cuối tháng {m['thang_du_lieu']}: {a} điểm", f"MA10 tháng {b}", f"σ năm toàn kỳ {c}"],
                  "Điều kiện (6) của robot: chỉ Mua khi thị trường trong xu hướng tăng trung hạn.",
-                 "Công tắc tắt thì robot không đưa ra Mua dù mã tốt.", "MA10 tháng phản ứng chậm ở điểm đảo chiều.", "cong_tac_m.json")
+                 "Công tắc tắt thì không mua mới dù mã tốt; mã đang giữ vẫn giữ.", "MA10 tháng phản ứng chậm ở điểm đảo chiều.", "cong_tac_m.json")
 
 
 def tl_du_lieu(kho: Kho, y: dict, s: SoLieu) -> str:
@@ -845,7 +857,28 @@ def tl_huong_dan(kho: Kho, y: dict, s: SoLieu) -> str:
                  " ".join(kt.HUONG_DAN), "Mọi ngưỡng là ô nhập số tự do; đổi là kết quả cập nhật ngay.", CANH_BAO, "cau_hinh.yaml")
 
 
-TRA_LOI = {"tong_quan": tl_tong_quan, "thanh_khoan": tl_thanh_khoan, "rui_ro": tl_rui_ro, "ky_thuat": tl_ky_thuat, "capm": tl_capm,
+def tl_ngan_han(kho: Kho, y: dict, s: SoLieu) -> str:
+    """Hỏi mua để lãi nhanh, lướt sóng, dùng đòn bẩy: nói thẳng ứng dụng không làm việc này và vì sao."""
+    a = s.them("IC RF", kho.du_bao["mo_hinh"]["random_forest"]["ic_tb"], "x3", "du_bao.json")
+    b = s.them("p Welch F-Score", kho.kc_f.loc["Gộp"].get("p_welch"), "p", "kiem_chung_fscore.csv")
+    m = kho.tt["robot"]["cong_tac_m"]
+    return _khoi("Ngoài phạm vi: giao dịch ngắn hạn", "VN-Advisor không gợi ý mã để lãi nhanh, lướt sóng hay dùng đòn bẩy, nên không có mã nào để trả lời câu này.",
+                 [f"mô hình dự báo lợi suất một tháng của nhóm có IC {a} (gần 0, tức gần như không dự báo được)", f"F-Score không tách được lợi suất năm sau, p = {b}"],
+                 "Mọi bộ lọc ở đây dùng báo cáo tài chính năm và giữ mã 12 tháng; không có tín hiệu nào được kiểm thử cho kỳ hạn vài ngày hay vài tuần.",
+                 f"Nếu muốn nắm giữ từ một năm, hãy hỏi 'Danh mục hiện tại gồm những mã nào?'. Công tắc M hiện {'BẬT' if m['bat'] else 'TẮT, nghĩa là chưa mua mới'}.",
+                 CANH_BAO, "du_bao.json, kiem_chung_fscore.csv")
+
+
+def tl_khong_lien_quan(kho: Kho, y: dict, s: SoLieu) -> str:
+    """Câu không thuộc nội dung ứng dụng."""
+    a = s.them("số mã", len(kho.ds), "so", "danh_sach_ma.csv")
+    b = s.them("đủ điều kiện", len(kho.du_dk()), "so", "loc_hien_tai.csv")
+    return _khoi("Ngoài phạm vi: không thuộc nội dung ứng dụng", "Trợ lý chỉ trả lời về cổ phiếu trên HOSE, HNX, UPCoM và kết quả tính của VN-Advisor.",
+                 [f"dữ liệu có {a} mã", f"{b} mã đủ điều kiện phân tích"], "Trợ lý chạy bằng luật và chỉ đọc số đã tính, không phải chatbot trò chuyện.",
+                 "Có thể hỏi: " + " | ".join(kt.CAU_MAU[:3]), CANH_BAO, "danh_sach_ma.csv, loc_hien_tai.csv")
+
+
+TRA_LOI = {"ngan_han": tl_ngan_han, "khong_lien_quan": tl_khong_lien_quan, "tong_quan": tl_tong_quan, "thanh_khoan": tl_thanh_khoan, "rui_ro": tl_rui_ro, "ky_thuat": tl_ky_thuat, "capm": tl_capm,
            "fscore": tl_fscore, "buffett": tl_buffett, "khuyen_nghi": tl_khuyen_nghi, "so_sanh": tl_so_sanh, "xep_hang": tl_xep_hang,
            "kiem_thu": tl_kiem_thu, "du_bao": tl_du_bao, "kiem_chung": tl_kiem_chung, "dinh_gia": tl_dinh_gia,
            "thi_truong": tl_thi_truong, "du_lieu": tl_du_lieu, "gioi_han": tl_gioi_han, "phuong_phap": tl_phuong_phap,
@@ -861,8 +894,9 @@ def tra_loi(cau: str, kho: Kho, ngu_canh: dict | None = None) -> dict:
     if not h["y"]:
         a = s.them("số mã", len(kho.ds), "so", "danh_sach_ma.csv")
         b = s.them("đủ điều kiện", len(kho.du_dk()), "so", "loc_hien_tai.csv")
-        van_ban = (f"Bot chưa hiểu câu hỏi (không thấy mã hay chủ đề quen thuộc). Dữ liệu có {a} mã, {b} mã đủ điều kiện phân tích. "
-                   "Thử một trong các câu: " + " | ".join(kt.CAU_MAU[:3]))
+        van_ban = (f"Câu này không có mã cổ phiếu hay chủ đề mà trợ lý trả lời được. Trợ lý chỉ nói về {a} mã trên HOSE, HNX, UPCoM "
+                   f"({b} mã đủ điều kiện phân tích) và kết quả tính của ứng dụng; không gợi ý giao dịch ngắn hạn, không trò chuyện ngoài chủ đề. "
+                   "Có thể thử: " + " | ".join(kt.CAU_MAU[:3]))
         return {"hieu": h, "van_ban": van_ban, "so_lieu": s.ds, "ham": []}
     phan, ham = [], []
     for i, y in enumerate(h["y"], 1):

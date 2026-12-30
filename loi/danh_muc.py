@@ -26,6 +26,29 @@ def kiem_rang_buoc(n: int, san: float, tran: float) -> str | None:
     return None
 
 
+def chia_deu_trong_tran(ds: list[str], tran: float) -> pd.Series:
+    """Chia đều nhưng không mã nào vượt trần; ít mã quá thì tổng < 100% và phần còn lại là tiền."""
+    return pd.Series(min(1 / len(ds), tran), index=ds)
+
+
+def canh_bao_danh_muc(w: pd.Series, gtgd_60: pd.Series, gia: pd.DataFrame, nam_bctc: pd.Series, p: dict, cb: dict,
+                      gtgd_toi_thieu: float) -> pd.DataFrame:
+    """Cảnh báo từng mã trong danh mục: gần trần, thanh khoản sát ngưỡng, giá giảm sâu sau kỳ BCTC đang dùng.
+    gia: giá ngày của các mã trong danh mục (ma, ngay, close). Chỉ cảnh báo, không tự đổi tỷ trọng."""
+    rows = []
+    for m, ty in w.items():
+        if ty >= p["tran"] * cb["ty_le_gan_tran"]:
+            rows.append((m, "Tập trung", f"Tỷ trọng {ty:.1%}, gần trần {p['tran']:.0%}"))
+        if gtgd_60.get(m, 0) < gtgd_toi_thieu * (1 + cb["bien_thanh_khoan"]):
+            rows.append((m, "Thanh khoản", f"GTGD bình quân 60 phiên {gtgd_60.get(m, 0) / 1e9:.2f} tỷ đồng, sát ngưỡng {gtgd_toi_thieu / 1e9:g} tỷ"))
+        g = gia[gia["ma"] == m].sort_values("ngay")
+        moc = g[g["ngay"] <= pd.Timestamp(int(nam_bctc[m]), 12, 31)]["close"]
+        if len(moc) and g["close"].iloc[-1] / moc.iloc[-1] - 1 <= -cb["giam_gia_sau"]:
+            rows.append((m, "Giá giảm sâu", f"Giá giảm {1 - g['close'].iloc[-1] / moc.iloc[-1]:.1%} kể từ cuối {int(nam_bctc[m])}; báo cáo tài chính "
+                                           f"năm {int(nam_bctc[m])} mà bộ lọc đang dùng chưa phản ánh. Xem tin doanh nghiệp trước khi mua"))
+    return pd.DataFrame(rows, columns=["ma", "loai", "noi_dung"])
+
+
 # ------------------------------------------------------------------ ước lượng
 def cua_so_uoc_luong(ls: pd.DataFrame, toi_thieu: int) -> pd.DataFrame:
     """Các tháng mọi mã đều có lợi suất; nếu ít hơn `toi_thieu` tháng thì giữ tháng có ≥ 1 mã và điền ô thiếu bằng

@@ -4,42 +4,41 @@
     "Thuộc sàn được chọn (HOSE, HNX, UPCOM)": 1696,
     "Có giao dịch tháng gần nhất": 1505,
     "Qua kiểm tra chất lượng dữ liệu": 1465,
-    "Đủ thanh khoản (GTGD bình quân ≥ 1 tỷ đồng)": 278,
-    "Đủ 36 tháng lợi suất = NHÓM CỔ PHIẾU ĐỦ ĐIỀU KIỆN PHÂN TÍCH": 260,
-    "  trong đó phi tài chính có F-Score": 211,
-    "  trong đó phi tài chính đủ 5 năm BCTC (chấm được Buffett)": 208,
+    "Đủ thanh khoản (GTGD bình quân ≥ 1 tỷ đồng)": 274,
+    "Đủ 36 tháng lợi suất = NHÓM CỔ PHIẾU ĐỦ ĐIỀU KIỆN PHÂN TÍCH": 253,
+    "  trong đó phi tài chính có F-Score": 204,
+    "  trong đó phi tài chính đủ 5 năm BCTC (chấm được Buffett)": 201,
     "  trong đó doanh nghiệp tài chính (không chấm F-Score/Buffett)": 49
   },
   "pheu_loc": {
-    "Nhóm cổ phiếu đủ điều kiện phân tích": 260,
-    "+ Thanh khoản: GTGD bình quân 60 phiên >= 1 tỷ đồng": 260,
-    "+ F-Score quy đổi (trên 9) >= 3 /9": 207,
-    "+ ROE bình quân 5 năm >= 15 %": 66,
-    "+ ROE năm thấp nhất (5 năm) >= 10 %": 44,
-    "+ Nợ phải trả / tổng tài sản <= 50 %": 25,
-    "+ Độ ổn định lợi nhuận: phân vị σROA <= 50 phân vị %": 7
+    "Nhóm cổ phiếu đủ điều kiện phân tích": 253,
+    "+ Thanh khoản: GTGD bình quân 60 phiên >= 1 tỷ đồng": 253,
+    "+ F-Score quy đổi (trên 9) >= 3 /9": 201,
+    "+ ROE bình quân 5 năm >= 15 %": 64,
+    "+ ROE năm thấp nhất (5 năm) >= 10 %": 42,
+    "+ Nợ phải trả / tổng tài sản <= 50 %": 24,
+    "+ Độ ổn định lợi nhuận: phân vị σROA <= 50 phân vị %": 6
   },
   "ty_trong_mac_dinh": {
     "PNJ": 0.05,
-    "MCH": 0.351899,
     "VNM": 0.05,
+    "MCH": 0.4,
     "SAB": 0.05,
-    "TLG": 0.102851,
-    "NTP": 0.176264,
-    "MVN": 0.218985
+    "TLG": 0.209213,
+    "NTP": 0.240787
   },
   "kiem_thu": {
     "Học (≤ mốc cắt) | Cấu hình hiện tại": {
-      "cagr": 0.06781937853605213,
-      "sharpe": 0.1858725598781504
+      "cagr": 0.05905515651803661,
+      "sharpe": 0.13487570499949056
     },
     "Dữ liệu mới (> mốc cắt) | Cấu hình hiện tại": {
-      "cagr": 0.1425968864140008,
-      "sharpe": 0.5205936162432875
+      "cagr": 0.1528296988117981,
+      "sharpe": 0.6048866096364723
     },
     "Toàn kỳ | Cấu hình hiện tại": {
-      "cagr": 0.11882080859631161,
-      "sharpe": 0.41388227258801413
+      "cagr": 0.12283948382281817,
+      "sharpe": 0.4717374188209628
     },
     "Học (≤ mốc cắt) | VN-Index": {
       "cagr": 0.01884452141409043,

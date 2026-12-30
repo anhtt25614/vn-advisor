@@ -1,0 +1,23 @@
+Bắt đầu 2026-12-29 22:56:42; mã băm tham số 29f950d01343
+[   3.7s] Đọc: 1975 mã, 1707 mã có giá (3,705,212 dòng), 1954 mã có BCTC (4,766,804 dòng)
+[  16.9s] Chất lượng: chặn 47 mã, loại 7 (mã, năm) BCTC; 131 tháng 2016-01→2026-11
+[  20.2s] F-Score: 20736 (mã, năm); Buffett chấm được 12853 (mã, năm)
+[  44.2s] Bảng đặc trưng: 222,176 dòng × 41 cột; tháng hiện tại 2026-12 (giá tới cuối 2026-11)
+[ 124.0s] CAPM: 1427 mã; alpha có ý nghĩa thô 78, sau BH 0
+[ 124.3s] Kiểm chứng F-Score: 2030 qs, Spearman -0.002, cao−thấp -0.004 (p 0.94)
+[ 124.4s] Lọc mặc định (2026-12): đủ điều kiện 253, đạt 6; top ['PNJ', 'VNM', 'MCH', 'SAB', 'TLG', 'NTP']
+[ 131.0s] Danh mục Sharpe cao nhất: MCH 40.0%, NTP 24.1%, TLG 20.9%, PNJ 5.0%, SAB 5.0%, VNM 5.0%
+[ 133.9s]   kiểm thử Chia đều toàn bộ nhóm đủ điều kiện: CAGR toàn kỳ 5.0%
+[ 134.4s]   kiểm thử Lọc + Chia đều: CAGR toàn kỳ 8.8%
+[ 136.0s]   kiểm thử Lọc + Rủi ro thấp nhất: CAGR toàn kỳ 10.9%
+[ 137.7s]   kiểm thử Lọc + Sharpe cao nhất: CAGR toàn kỳ 12.5%
+[ 139.6s]   kiểm thử Buffett: CAGR toàn kỳ 12.3%
+[ 141.4s]   kiểm thử F-Score cao: CAGR toàn kỳ -3.0%
+[ 143.9s]   kiểm thử Mở rộng: CAGR toàn kỳ 12.3%
+[ 145.9s]   kiểm thử Cấu hình hiện tại: CAGR toàn kỳ 12.3%
+[ 147.6s]   kiểm thử Cấu hình hiện tại, M tắt thì bán hết: CAGR toàn kỳ 10.9%
+[ 151.6s] Kiểm thử toàn kỳ: Chia đều toàn bộ nhóm đủ điều kiện 5.0%, Lọc + Chia đều 8.8%, Lọc + Rủi ro thấp nhất 10.9%, Lọc + Sharpe cao nhất 12.5%, Buffett 12.3%, F-Score cao -3.0%, Mở rộng 12.3%, Cấu hình hiện tại 12.3%, Cấu hình hiện tại, M tắt thì bán hết 10.9%, VN-Index 5.4%
+[ 188.8s] Predict: RMSE test RF 0.1513, ngây thơ 0.1511; IC 0.010
+[ 188.9s] Công tắc M 2016-11→2026-11: bật 68% số tháng; theo M CAGR 12.4% (sụt -17%) vs mua giữ 9.3% (sụt -44%)
+[ 189.5s] Robot 2026-12: {'Tránh': 1191, 'Giữ': 274}; công tắc M TẮT
+[ 189.6s] XONG các bước tính, 53 tệp kết quả

@@ -1,0 +1,112 @@
+{
+ "khop_voi_ket_qua_goc": true,
+ "gia_dinh_co_tuc_vnindex": [
+  {
+   "co_tuc_nam": 0.0,
+   "cagr_vnindex_moi": 0.07058576407551409,
+   "t_moi": 0.8235621901760543
+  },
+  {
+   "co_tuc_nam": 0.015,
+   "cagr_vnindex_moi": 0.08668799235739155,
+   "t_moi": 0.651662679076612
+  },
+  {
+   "co_tuc_nam": 0.02,
+   "cagr_vnindex_moi": 0.0921045242174543,
+   "t_moi": 0.5943628420434647
+  }
+ ],
+ "thang_can_cho_t2": {
+  "so_thang_moi": 71,
+  "t_moi": 0.8235621901760543,
+  "so_thang_can": 418.72176915109065
+ },
+ "mvn": {
+  "gtgd60_toi_phien_gan_nhat": 950242368.0,
+  "nguong": 1000000000.0,
+  "gtgd60_toi_cuoi_thang_truoc": 1081760326.6666667
+ },
+ "pnj": {
+  "gia_cuoi_2025": 64049.00000000001,
+  "gia_ngay_cuoi": 14300.0,
+  "ngay_cuoi": "2026-12-18",
+  "thay_doi_tu_dau_2026": -0.7767334384611781,
+  "phien_giam_manh_nhat": -0.0699300699300699,
+  "ngay_giam_manh_nhat": "2026-09-30",
+  "so_phien_giam_tren_6_5pct": 20,
+  "nam_bctc_dang_dung": 2025,
+  "su_kien_quyen": [
+   {
+    "ma": "PNJ",
+    "loai": "DIVIDEND",
+    "mo_ta": "Cổ tức bằng tiền",
+    "ghi_chu": "Trả cổ tức đợt 3/2021 (800 đ/cp)",
+    "tien_moi_cp": "800.0",
+    "ty_le": "8.0",
+    "ngay_cong_bo": "2022-10-17",
+    "ngay_gdkhq": "2022-10-28",
+    "ngay_thuc_hien": "2022-11-22"
+   },
+   {
+    "ma": "PNJ",
+    "loai": "DIVIDEND",
+    "mo_ta": "Cổ tức bằng tiền",
+    "ghi_chu": "Trả cổ tức đợt 2/2021 (600 đ/cp)",
+    "tien_moi_cp": "600.0",
+    "ty_le": "6.0",
+    "ngay_cong_bo": "2022-06-02",
+    "ngay_gdkhq": "2022-06-23",
+    "ngay_thuc_hien": "2022-07-21"
+   },
+   {
+    "ma": "PNJ",
+    "loai": "DIVIDEND",
+    "mo_ta": "Cổ tức bằng tiền",
+    "ghi_chu": "Trả cổ tức đợt 3/2022 (800 đ/cp)",
+    "tien_moi_cp": "800.0",
+    "ty_le": "8.0",
+    "ngay_cong_bo": "2023-10-10",
+    "ngay_gdkhq": "2023-10-20",
+    "ngay_thuc_hien": "2023-10-27"
+   },
+   {
+    "ma": "PNJ",
+    "loai": "DIVIDEND",
+    "mo_ta": "Cổ tức bằng tiền",
+    "ghi_chu": "Trả cổ tức đợt 1/2025 (1000 đ/cp)",
+    "tien_moi_cp": "1000.0",
+    "ty_le": "10.0",
+    "ngay_cong_bo": "2025-12-26",
+    "ngay_gdkhq": "2026-01-09",
+    "ngay_thuc_hien": "2026-01-28"
+   },
+   {
+    "ma": "PNJ",
+    "loai": "DIVIDEND",
+    "mo_ta": "Cổ tức bằng tiền",
+    "ghi_chu": "Trả cổ tức đợt 2/2024 (1400 đ/cp)",
+    "tien_moi_cp": "1400.0",
+    "ty_le": "14.0",
+    "ngay_cong_bo": "2025-09-17",
+    "ngay_gdkhq": "2025-09-26",
+    "ngay_thuc_hien": "2025-10-23"
+   },
+   {
+    "ma": "PNJ",
+    "loai": "DIVIDEND",
+    "mo_ta": "Cổ tức bằng tiền",
+    "ghi_chu": "Trả cổ tức đợt 1/2023 (600 đ/cp)",
+    "tien_moi_cp": "600.0",
+    "ty_le": "6.0",
+    "ngay_cong_bo": "2024-02-27",
+    "ngay_gdkhq": "2024-03-15",
+    "ngay_thuc_hien": "2024-04-12"
+   }
+  ]
+ },
+ "ngung_giao_dich": {
+  "so_ma_ngung_giao_dich": 314,
+  "su_kien_khi_nam_giu": []
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "so_ma_ri": 784,
+ "so_ma_ri_co_o_nhom": 766,
+ "ma_thieu": [
+  "ASD",
+  "C71",
+  "CEC",
+  "CFC",
+  "DAP",
+  "DNS",
+  "E1VFVN30",
+  "GTN",
+  "HBE",
+  "KBE",
+  "MTC",
+  "NMK",
+  "SIC",
+  "STU",
+  "STV",
+  "TAC",
+  "VIS",
+  "VSP"
+ ],
+ "so_ma_f1": 630,
+ "rf_bq_2016_2020": 0.048618337005065994,
+ "rf_bq_kiem_thu_hoc": 0.03960231503135945,
+ "cagr_hoc": {
+  "gia_dieu_chinh": 0.059055155874629506,
+  "hoc_phan": 0.012187190921616908
+ }
+}
